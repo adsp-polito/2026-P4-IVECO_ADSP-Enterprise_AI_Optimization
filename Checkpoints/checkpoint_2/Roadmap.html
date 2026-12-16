@@ -1,0 +1,1703 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Description — IVECO AI Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#F6F6F3;color:#111318;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6}
+a{color:#2340E0;text-decoration:none}a:hover{color:#15278F;text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+.mono,code{font-family:'JetBrains Mono',ui-monospace,monospace}
+code{font-size:13px;background:#EDEDE9;padding:2px 6px;border-radius:4px;color:#111318;white-space:nowrap}
+.lab{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5E636B}
+.num{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:#2340E0}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:600}
+h2{margin:8px 0 0;font-size:40px;letter-spacing:-0.025em;line-height:1.1}
+h3{letter-spacing:-0.01em}
+section{padding:72px 0;border-top:1px solid #E3E3DE;scroll-margin-top:10px}
+.lead{margin:16px 0 0;max-width:780px;color:#3A3E45}
+.card{background:#FFFFFF;border:1px solid #E3E3DE;border-radius:14px}
+.t{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
+.t th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5E636B;padding:14px 18px;border-bottom:1px solid #DCDCD6;white-space:nowrap}
+.t td{padding:15px 18px;border-bottom:1px solid #EAEAE5;vertical-align:middle}
+.t tr:last-child td{border-bottom:0}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.done{background:#E2F3E8;color:#0B6B3F}.prog{background:#FFF1D6;color:#8A5A00}.todo{background:#EDEDE9;color:#555A61}
+.chip{display:inline-block;margin:3px 6px 3px 0;padding:3px 9px;border:1px solid #DCDCD6;border-radius:6px;font-size:12px;color:#3A3E45;background:#FAFAF8;white-space:nowrap}
+/* asks */
+.asks{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.ask{padding:24px}
+.ask ol{margin:12px 0 0;padding-left:20px}
+.ask li{margin:10px 0}
+.ask li b{font-family:'Space Grotesk',sans-serif;font-size:16px}
+.ask li span{display:block;font-size:14px;color:#3A3E45}
+/* architecture */
+.arch{margin-top:28px;padding:28px;border-radius:18px;background:#FFFFFF;border:1px solid #E3E3DE}
+.lane{padding:20px;border-radius:14px;border:1px dashed #C9CBD1}
+.lane+.lane{margin-top:14px}
+.lane-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.lane-head h3{margin:0;font-size:19px}
+.tag{display:inline-flex;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.box{background:#F6F6F3;border:1px solid #E3E3DE;border-radius:12px;padding:14px 16px}
+.box.dark{background:#111318;border-color:#111318;color:#fff}
+.box.dark .stage-text{color:#C9CDD4}.box.dark .lab{color:#A9AEB8}
+.row{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin-top:16px}
+.row>.box{flex:1 1 140px}
+.row>.arrow{display:flex;align-items:center;color:#9AA0A8;font-size:20px}
+.kb{display:grid;gap:8px;flex:1 1 170px}
+.kb .box{padding:10px 14px}
+.agents{flex:2.4 1 340px;display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;padding:12px;border-radius:12px;background:#E8ECFD;border:1px solid #C9D2FA}
+.agents .box{background:#fff}
+.agents-title{grid-column:1/-1;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#2340E0}
+.down{text-align:center;color:#9AA0A8;font-size:13px;margin:10px 0 0}
+.base{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.qa>.box{flex:1 1 105px}
+.base .box{background:#FAFAF8}
+.legend{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:#5E636B}
+/* make cards */
+.blk{margin-top:40px}
+.blk-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.blk-head h3{margin:0;font-size:24px}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;background:#111318;color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px}
+.src{font-size:13px;color:#5E636B}
+.need-grid{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.need{padding:22px 24px;display:flex;flex-direction:column}
+.need-k{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#2340E0}
+.need h4{margin:4px 0 0;font-size:20px;letter-spacing:-0.01em}
+.need dl{margin:6px 0 0}
+.need dt{margin-top:14px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.need dt.now{color:#A11A1A}.need dt.want{color:#0B6B3F}
+.need dd{margin:3px 0 0;font-size:14px;color:#22252B;line-height:1.5}
+.need .task{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;gap:6px}
+.need .task a{text-decoration:none}
+.req{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));column-gap:32px}
+.req div{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid #EAEAE5;font-size:14px;line-height:1.5}
+.req div:nth-last-child(-n+2){border-bottom:0}
+.req b{flex:0 0 112px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5E636B;padding-top:1px}
+.chain{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.chain .c{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;background:#fff;border:1px solid #DCDCD6;font-size:14px;font-weight:600}
+.chain .c i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#111318;color:#fff;font-size:12px}
+.chain .c.rag{padding:6px 14px;background:transparent;border:1px dashed #9AA0A8;color:#3A3E45;font-weight:500}
+.chain .a{color:#2340E0;font-size:18px;font-weight:600}
+.srows{margin-top:18px}
+.srow{display:grid;grid-template-columns:52px minmax(200px,1.1fr) 1.3fr 1.3fr 220px;gap:20px;align-items:start;padding:20px 24px}
+.snum{justify-self:center;width:40px;height:40px;border-radius:10px;background:#111318;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:18px}
+.srow h4{margin:4px 0 0;font-size:19px;letter-spacing:-0.01em;line-height:1.25}
+.srow .dt{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.srow .dt.now{color:#A11A1A}.srow .dt.want{color:#0B6B3F}
+.srow .dd{margin-top:4px;font-size:14px;line-height:1.5;color:#22252B}
+.srow .task{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.srow .task a{text-decoration:none}
+.sconn{display:grid;grid-template-columns:52px 1fr;gap:20px;padding:0 24px}
+.sarrow{justify-self:center;position:relative;width:2px;height:40px;background:#2340E0}
+.sarrow::after{content:"";position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid #2340E0}
+.slabel{align-self:center;font-size:13px;color:#2340E0}
+@media (max-width:900px){.srow{grid-template-columns:52px 1fr}.srow>div:nth-child(n+3){grid-column:2}}
+/* ===== merged needs + architecture ===== */
+.stepnav{position:sticky;top:0;z-index:20;margin:22px -14px 22px;padding:10px 14px;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;background:rgba(246,246,243,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid #E3E3DE}
+.stepnav::-webkit-scrollbar{display:none}
+.stepnav a{flex:none;position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:7px;padding:5px 12px 7px 5px;border-radius:999px;background:#fff;border:1px solid #DCDCD6;font-size:12.5px;font-weight:600;color:#555A61;text-decoration:none;white-space:nowrap;transition:box-shadow .2s,border-color .2s,color .2s}
+.stepnav a i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#9AA0A8;color:#fff;font-size:11px}
+.stepnav a .nb{position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;display:flex;overflow:hidden;background:rgba(17,19,24,.07)}
+.stepnav a .nb .g{background:#16A34A}.stepnav a .nb .y{background:#F59E0B}
+.stepnav a.s-done{background:#E2F3E8;border-color:#A9DCBC;color:#0B6B3F}.stepnav a.s-done i{background:#16A34A}
+.stepnav a.s-prog{background:#FFF1D6;border-color:#F5CF7A;color:#8A5A00}.stepnav a.s-prog i{background:#F59E0B}
+.stepnav a:hover{border-color:#2340E0;text-decoration:none}
+.stepnav a.on{box-shadow:0 0 0 2px #F6F6F3,0 0 0 3.5px #111318;color:#111318}
+.flowmap{position:relative}
+.phase,.hand,.st{display:grid;grid-template-columns:64px minmax(0,1fr);position:relative}
+.phase::before,.hand::before,.st::before{content:"";position:absolute;left:31px;top:0;bottom:0;width:2px;background:#2340E0}
+.flowmap>.phase:first-child::before{top:50%}
+.phase.end::before{bottom:auto;height:calc(100% - 22px)}
+.phase{align-items:center;min-height:44px}
+.pd{justify-self:center;width:12px;height:12px;transform:rotate(45deg);background:#F6F6F3;border:2px solid #2340E0;position:relative;z-index:1}
+.pt{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#2340E0}
+.st{scroll-margin-top:84px}
+.st .rail{display:flex;justify-content:center;padding-top:24px}
+.node{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:42px;height:42px;box-sizing:border-box;border-radius:12px;background:#111318;color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px;box-shadow:0 0 0 6px #F6F6F3;transition:background .2s,box-shadow .2s}
+.st.s-done .node{background:#16A34A}.st.s-prog .node{background:#F59E0B}.st.s-todo .node{background:#9AA0A8}
+.st:hover .node{background:#2340E0;box-shadow:0 0 0 6px #F6F6F3,0 0 0 11px rgba(35,64,224,.16)}
+.stc{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);background:#fff;border:1px solid #E3E3DE;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(17,19,24,.35);transition:transform .25s ease,box-shadow .25s ease}
+.st:hover .stc{transform:translateY(-2px);box-shadow:0 26px 50px -28px rgba(35,64,224,.45)}
+[hidden]{display:none!important}
+.stc{cursor:pointer}
+.st>.stc,.st>.tpanel{grid-column:2;grid-row:1}
+.vis{position:relative;padding:22px 22px 24px;background-color:#0E1014;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:22px 22px;color:#E8EAF0;display:flex;flex-direction:column;justify-content:center}
+.vis::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 0% 0%,rgba(35,64,224,.22),transparent 60%);pointer-events:none}
+.vis>*{position:relative;z-index:1}
+.cap{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7E8AA8;margin-bottom:16px}
+.dg{display:flex;align-items:center;gap:7px}
+.dg>.n,.dg>.stack{flex:1 1 0;min-width:0}
+.ar{flex:none;color:#7C8CFF;font-size:15px}
+.n{border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.045);border-radius:10px;padding:8px 7px;font-size:12px;line-height:1.35;color:#E8EAF0;text-align:center}
+.n b{display:block;margin-bottom:2px;font-size:9.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#8E97AD}
+.n.hot{background:#2340E0;border-color:#4A63FF;color:#fff;box-shadow:0 0 24px -4px rgba(35,64,224,.75)}
+.n.hot b{color:#C9D2FA}
+.n.silver{background:rgba(203,213,225,.10);border-color:rgba(203,213,225,.45)}
+.n.gold{background:rgba(234,179,8,.13);border-color:rgba(234,179,8,.5);color:#FDE68A}
+.n.ok{background:rgba(16,185,129,.14);border-color:rgba(16,185,129,.55);color:#A7F3D0}
+.n.ok b{color:#6EE7B7}
+.n.ans{background:#fff;border-color:#fff;color:#111318}
+.n.ans b{color:#5E636B}
+.stack{display:flex;flex-direction:column;gap:5px}
+.stack>.n{padding:5px 8px}
+.glab{font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8E97AD;text-align:center}
+.mini{display:block;margin-top:3px;font-size:10.5px;color:#AFC0FF}
+.stack>.mini{color:#8E97AD;text-align:center}
+.tl{margin:2px 0 0;padding:0;list-style:none;font-size:11.5px;line-height:1.5;color:#C9CED9}
+.tl li::before{content:"› ";color:#7C8CFF}
+.cmp{margin-top:16px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.14);display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:#C9CED9}
+.cmp .c{padding:2px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04)}
+.cmp .k,.cmp .vs{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#7E8AA8}
+.skills{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.sk{font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 5px;border-radius:5px;border:1px solid rgba(255,255,255,.12);color:#646C7E}
+.sk.on{color:#fff;border-color:#7C8CFF;background:rgba(124,140,255,.2)}
+.tbar{position:relative;height:38px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03)}
+.tfill{position:absolute;left:0;top:0;bottom:0;width:78%;display:flex;gap:2px;padding:3px;box-sizing:border-box}
+.tfill span{display:flex;align-items:center;justify-content:center;min-width:0;border-radius:6px;font-size:11px;color:#fff;background:rgba(35,64,224,.5);white-space:nowrap;overflow:hidden}
+.tfill span:nth-child(2){background:rgba(35,64,224,.7)}
+.tfill span:nth-child(3){background:#2340E0}
+.tfill span:nth-child(4){background:rgba(124,58,237,.75)}
+.limit{position:absolute;right:-1px;top:-7px;bottom:-7px;border-left:2px dashed #F87171}
+.tscale{display:flex;justify-content:space-between;margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#7E8AA8}
+.tscale span:last-child{color:#FCA5A5}
+.txt{padding:26px 28px;display:flex;flex-direction:column}
+.txt h3{margin:4px 0 0;font-size:25px;line-height:1.15}
+.pw{margin-top:16px;display:grid;gap:12px}
+.pw>div{padding:2px 0 2px 14px;border-left:3px solid;font-size:14.5px;line-height:1.5;color:#22252B}
+.pw b{display:block;margin-bottom:3px;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.pw .p{border-color:#F2B8B8}.pw .p b{color:#A11A1A}
+.pw .w{border-color:#A9DCBC}.pw .w b{color:#0B6B3F}
+.pw .why{border-color:#D5D7DC}.pw .why b{color:#5E636B}
+.pw .what{border-color:#B8C3F5}.pw .what b{color:#2340E0}
+.foot{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;gap:6px}
+.foot a,.ftile a{text-decoration:none}
+.go{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:4px 2px;font:inherit;font-size:13.5px;font-weight:600;color:#2340E0;background:none;border:0;cursor:pointer}
+.go i{font-style:normal;transition:transform .2s}
+.st:hover .go i{transform:translateX(4px)}
+.go:focus-visible,.back:focus-visible,.fold:focus-visible{outline:2px solid #2340E0;outline-offset:2px}
+.hand{min-height:50px;align-items:center}
+.hand .rail{position:relative;align-self:stretch}
+.ah{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid #2340E0}
+.ht{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13.5px;color:#22252B}
+.ht span{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#2340E0;padding:2px 8px;border-radius:999px;background:#E8ECFD}
+.found{margin:6px 0 0 64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.ftile{background:#fff;border:1px solid #E3E3DE;border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+.fh{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600}
+.ft{font-size:13px;color:#3A3E45;line-height:1.5;margin-bottom:10px}
+.ftile .pill{align-self:flex-start;margin-top:auto}
+@media (max-width:900px){.stc{grid-template-columns:1fr}.dg{flex-wrap:wrap}.found{margin-left:0}}
+/* ===== tasks tracker ===== */
+.st.last::before{bottom:auto;height:45px}
+.tlegend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:13px;color:#3A3E45}
+.tlegend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.d.done{background:#16A34A}.d.prog{background:#F59E0B}.d.todo{background:#C4C7CE}
+@media (max-width:1279px){.stc{grid-template-columns:1fr}}
+@media (max-width:640px){.dg{flex-direction:column;align-items:stretch}.dg>.n,.dg>.stack{flex:none}.ar{align-self:center;transform:rotate(90deg)}.tfill span{font-size:8px}}
+.tpanel{margin:0;background:#fff;border:1px solid #E3E3DE;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -30px rgba(17,19,24,.35);animation:tfade .28s ease}
+.vt .tpanel{animation:none}
+.tbk{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 16px;background:#0E1014}
+.tbk.end{background:#FAFAF8;border-top:1px solid #EAEAE5}
+.tcap{flex:1;min-width:0;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8E97AD}
+.back,.fold{font:inherit;font-size:13px;font-weight:600;border-radius:999px;padding:6px 14px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.back{color:#fff;background:#2340E0;border:1px solid #2340E0}
+.back:hover{background:#15278F;border-color:#15278F}
+.fold{color:#C9CED9;background:transparent;border:1px solid rgba(255,255,255,.22)}
+.fold:hover{color:#fff;border-color:rgba(255,255,255,.5)}
+::view-transition-group(vt-step){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-image-pair(vt-step){overflow:clip;border-radius:18px}
+::view-transition-old(vt-step),::view-transition-new(vt-step){height:100%;object-fit:none;object-position:50% 0}
+::view-transition-old(vt-step){animation-duration:.2s}
+.tks{gap:8px}
+.tkh{display:flex;align-items:center;gap:12px;padding:12px 18px 6px}
+.tkh .tt{font-size:16.5px}
+.tkd{display:grid;grid-template-columns:118px minmax(0,1fr);gap:2px 14px;margin:0;padding:0 18px 13px 40px;font-size:14.5px;line-height:1.5}
+.tkd dt{padding-top:3px;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#5E636B}
+.tkd dd{margin:0;color:#22252B}
+.tkd dt.k-t{color:#2340E0}.tkd dt.k-d{color:#7C3AED}.tkd dt.k-i,.tkd dt.k-r{color:#0B6B3F}.tkd dt.k-n{color:#8A5A00}
+.kw{color:#7C3AED;font-weight:600}
+.fg .kw{color:#C4B5FD}
+@media (max-width:640px){.tkd{grid-template-columns:1fr;padding-left:18px}.tkd dt{padding-top:6px}.tkh{flex-wrap:wrap;gap:8px}}
+/* ===== IVECO's problem: where we meet a problem IVECO named, and how we solve it ===== */
+.tlegend .tl-ivp i{border-radius:3px;background:#E11D48}
+.ivp-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;color:#9F1239;background:#FFF1F2;border:1px solid #FECDD3}
+.ivp-chip i{flex:none;width:8px;height:8px;border-radius:2px;background:#E11D48}
+.ivp-sum{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 14px;border:1px solid #FECDD3;border-left:4px solid #E11D48;border-radius:10px;background:#FFF1F2;font-size:13.5px}
+.ivp-sum>b{margin-right:4px;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#BE123C}
+.ivp-sum a{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;background:#fff;border:1px solid #FECDD3;color:#22252B;text-decoration:none}
+.ivp-sum a:hover{border-color:#E11D48}
+.ivp-sum a:focus-visible{outline:2px solid #E11D48;outline-offset:2px}
+.ivp-sum i,.ivs i{flex:none;width:8px;height:8px;border-radius:50%}
+.ivp{margin:2px 18px 16px 40px;padding:13px 16px 14px;border:1px solid #FECDD3;border-left:4px solid #E11D48;border-radius:10px;background:#FFF1F2;scroll-margin-top:84px}
+.ivp-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.ivp-tag{padding:3px 10px;border-radius:999px;background:#E11D48;color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap}
+.ivp-t{flex:1 1 220px;min-width:0;overflow-wrap:anywhere;font-family:'Space Grotesk',sans-serif;font-size:15.5px;font-weight:600;color:#881337}
+.ivs{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ivs.ok{background:#DCFCE7;color:#0B6B3F}.ivs.ok i,.ivp-sum i.ok{background:#16A34A}
+.ivs.part{background:#FEF3C7;color:#8A5A00}.ivs.part i,.ivp-sum i.part{background:#F59E0B}
+.ivs.open{background:#FFE4E6;color:#9F1239}.ivs.open i,.ivp-sum i.open{background:#E11D48}
+.ivp-q{margin:11px 0 0;padding:8px 12px;border-left:3px solid #FDA4AF;border-radius:0 8px 8px 0;background:#fff;font-size:14px;line-height:1.55;font-style:italic;color:#3A3E45}
+.ivp-q cite{display:block;margin-top:5px;font-size:12px;font-style:normal;color:#9F1239}
+.ivp-d{display:grid;grid-template-columns:128px minmax(0,1fr);gap:6px 14px;margin:12px 0 0;font-size:14px;line-height:1.5}
+.ivp-d dt{padding-top:3px;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#5E636B}
+.ivp-d dd{margin:0;color:#22252B}
+.ivp-d dt.k-y{color:#BE123C}.ivp-d dt.k-s{color:#0B6B3F}.ivp-d dt.k-n{color:#8A5A00}
+.ivp-d dd.k-y{font-weight:600;color:#881337}
+.ivp-why{margin:0;padding-left:18px}
+.ivp-tw{margin:7px 0}.ivp-d dd code{white-space:normal;overflow-wrap:anywhere}.ivp-tb{border-collapse:collapse;width:100%;table-layout:fixed;overflow-wrap:anywhere;font-size:12.5px;background:#fff}.ivp-tb th,.ivp-tb td{padding:5px 8px;border:1px solid #F3C4CC;text-align:left}.ivp-tb th{background:#FFE4E6;color:#881337;font-weight:600}.ivp-why li{margin:1px 0}
+.ivp-ba{display:grid;gap:6px;margin-top:5px}
+.ivp-ba>div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:start}
+.ivp-ba span{padding-top:5px;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#5E636B}
+.ivp-ba .af span{color:#0B6B3F}
+.ivp-ba code{display:block;padding:6px 9px;white-space:normal;overflow-wrap:anywhere;line-height:1.5;background:#fff;border:1px solid #E3E3DE}
+.ivp-ba .af code{border-color:#A9DCBC;background:#F3FAF5}
+.ivp-l{margin:0;padding:0;list-style:none;display:grid;gap:3px}
+.ivp-l li{position:relative;padding-left:22px}
+.ivp-l li::before{content:"";position:absolute;left:0;top:3px;width:15px;height:15px;box-sizing:border-box;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;color:#fff}
+.ivp-l li.ok::before{content:"\2713";background:#16A34A}
+.ivp-l li.part::before{background:#F59E0B}
+.ivp-l li.no::before{border:2px solid #C4C7CE;background:#fff}
+@media (max-width:640px){.ivp{margin:2px 10px 12px;padding:12px}.ivp-d{grid-template-columns:1fr;gap:2px}.ivp-d dt{padding-top:6px}.ivp-ba>div{grid-template-columns:1fr;gap:2px}.ivp-sum{padding:10px 12px}}
+.ivs.todo{background:#EDEDE9;color:#5E636B}.ivs.todo i,.ivp-sum i.todo{background:#9AA0A8}
+.ivp{transition:box-shadow .4s}
+.ivp.ivp-hl{box-shadow:0 0 0 4px rgba(225,29,72,.35)}
+.ivp-d dd a{color:#BE123C;font-weight:700}
+.ivp-ln{display:block;margin:0 18px 12px 40px;padding:6px 12px;border-left:3px solid #E11D48;border-radius:0 8px 8px 0;background:#FFF1F2;font-size:13.5px;line-height:1.5;color:#22252B;text-decoration:none}
+.ivp-ln b{color:#BE123C;font-weight:700}
+.ivp-ln:hover{background:#FFE4E6}
+.ivp-ln:focus-visible{outline:2px solid #E11D48;outline-offset:2px}
+@media (max-width:640px){.ivp-ln{margin:0 10px 12px}}
+/* ===== big picture: the whole system end to end (under the title) ===== */
+.bp{margin:44px 0 0;padding:22px 22px 16px;border-radius:18px;background-color:#0E1014;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:22px 22px;color:#E8EAF0;box-shadow:0 26px 60px -36px rgba(17,19,24,.55)}
+.bp-cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:16px}
+.bp-ti{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#AFC0FF}
+.bp-sub{font-size:13px;line-height:1.5;color:#8E97AD}
+.bp-g{display:grid;grid-template-columns:104px minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr);gap:6px 8px;align-items:stretch}
+.bp-lab{align-self:center;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#7C8CFF}
+.bp-lab small{display:block;margin-top:2px;font-family:Inter,system-ui,sans-serif;font-size:11px;font-weight:400;letter-spacing:0;text-transform:none;color:#8E97AD}
+.bp-n{min-width:0;padding:9px 10px 8px;border:1px solid rgba(255,255,255,.15);border-radius:10px;background:rgba(255,255,255,.045);font-size:12px;line-height:1.4;color:#C9CED9;overflow-wrap:anywhere;transition:border-color .2s,background .2s}
+.bp-n[data-s]{cursor:pointer}
+.bp-n[data-s]:hover{border-color:#7C8CFF;background:rgba(35,64,224,.16)}
+.bp-n p{margin:3px 0 0}
+.bp-t{display:flex;align-items:center;gap:7px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;line-height:1.2;color:#fff;text-decoration:none}
+.bp-t i{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;padding:0 3px;box-sizing:border-box;border-radius:6px;background:#9AA0A8;color:#fff;font-style:normal;font-size:12px}
+.bp-t:focus-visible{outline:2px solid #7C8CFF;outline-offset:3px;border-radius:4px}
+.bp-n.bs-done{border-color:rgba(16,185,129,.55)}.bp-n.bs-done>.bp-t i{background:#16A34A}
+.bp-n.bs-prog{border-color:rgba(245,158,11,.75);box-shadow:0 0 22px -6px rgba(245,158,11,.5)}.bp-n.bs-prog>.bp-t i{background:#F59E0B}
+.bp-f{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;margin-top:7px}
+.bp-p{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px 6px;font-size:11px;color:#8E97AD}
+.bp-bar{display:inline-flex;width:40px;height:5px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+.bp-bar .g{background:#16A34A}.bp-bar .y{background:#F59E0B}
+.bp-ivp{display:inline-flex;flex-wrap:wrap;gap:3px}
+.bp-ivp:empty{display:none}
+.bp-l{display:inline-flex;align-items:center;justify-content:center;gap:1px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:5px;border:1px solid #E11D48;background:#E11D48;color:#fff;font-size:10.5px;font-weight:700;line-height:1;text-decoration:none}
+.bp-l.ok::after{content:"\2713";font-size:9px}
+.bp-l.todo{background:transparent;border-color:#FB7185;color:#FDA4AF}
+a.bp-l:hover{filter:brightness(1.2)}
+.bp-l:focus-visible{outline:2px solid #FDA4AF;outline-offset:2px}
+.bp-io{background:transparent;border-style:dashed}
+.bp-io b,.bp-ans b{display:block;font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8E97AD}
+.bp-ans{background:#fff;border-color:#fff;color:#111318}
+.bp-ans b{color:#5E636B}
+.bp-g>.bp-io,.bp-g>.bp-ans{align-self:center}
+.bp-a{align-self:center;justify-self:center;color:#7C8CFF;font-size:15px;line-height:1}
+.bp-v{justify-self:center;font-size:11px;line-height:1.3;color:#FDE68A;text-align:center}
+.bp-kb{padding:9px 14px;border:1px solid rgba(234,179,8,.5);border-radius:10px;background:rgba(234,179,8,.13);font-size:12.5px;line-height:1.45;color:#FDE68A;text-align:center}
+.bp-kb b{margin-right:8px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#FACC15}
+.bp-kb span{color:#E8D9A0}
+.bp-note{align-self:center;font-size:11.5px;font-style:italic;color:#8E97AD}
+.bp-fr{border-style:dashed;border-color:rgba(124,140,255,.55);background:rgba(35,64,224,.08)}
+.bp-in{display:flex;align-items:stretch;gap:6px;margin-top:9px}
+.bp-in>.bp-n{flex:1 1 0}
+.bp-mini{flex:none;align-self:center;width:62px;font-size:11.5px;font-weight:600;line-height:1.3;color:#E8EAF0;text-align:center}
+.bp-mini small{display:block;font-weight:400;color:#8E97AD}
+.bp-lat{border-style:dashed;border-color:rgba(124,140,255,.5);text-align:center}
+.bp-lat>.bp-t,.bp-lat>.bp-f{justify-content:center}
+.bp-k{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:#8E97AD}
+.bp-k span{display:inline-flex;align-items:center;gap:6px}
+.bp-k .bk{display:inline-block;width:10px;height:10px;border-radius:3px}
+.bk.done{background:#16A34A}.bk.prog{background:#F59E0B}.bk.todo{background:#9AA0A8}
+@media (max-width:900px){.bp-g{display:flex;flex-direction:column;gap:6px}.bp-g>.bp-io,.bp-g>.bp-ans{align-self:stretch}.bp-lab{margin-top:8px}.bp-a{transform:rotate(90deg)}.bp-in{flex-direction:column}.bp-mini{width:auto}.bp-note{text-align:center}}
+@media (max-width:640px){.bp{margin-top:32px;padding:16px 12px 12px}}
+/* ===== architecture: IVECO vs ours (Platform panel) ===== */
+.axw{padding:20px 20px 2px}
+.ax{margin:0;padding:20px 22px 18px;border-radius:14px;background-color:#0E1014;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:22px 22px;color:#E8EAF0}
+.ax-cap{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7E8AA8}
+.ax-sum{margin:6px 0 18px;font-size:14.5px;line-height:1.5;color:#C9CED9}
+.ax-g{display:grid;grid-template-columns:72px minmax(0,1fr) 22px minmax(0,1fr);gap:8px;align-items:stretch}
+.ax-h{padding-bottom:2px;text-align:center;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;line-height:1.25;color:#fff}
+.ax-h small{display:block;margin-top:2px;font-family:Inter,system-ui,sans-serif;font-size:11.5px;font-weight:500;color:#8E97AD}
+.ax-h.ax-ho{color:#A5B4FF}
+.ax-l{align-self:center;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#7E8AA8}
+.ax-c{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.ax-c>span{display:flex;align-items:center;justify-content:center;min-height:34px;padding:5px 6px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.045);text-align:center;font-size:12.5px;line-height:1.3;color:#E8EAF0}
+.ax-o>span{border-color:#4A63FF;background:rgba(35,64,224,.32);color:#fff}
+.ax-a{align-self:center;text-align:center;font-size:15px;color:#7C8CFF}
+.ax-s{grid-column:2/5;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 14px;min-height:34px;padding:6px 12px;border-radius:8px;border:1px solid rgba(34,197,94,.5);background:rgba(22,163,74,.16);text-align:center}
+.ax-s b{font-size:12.5px;font-weight:500;line-height:1.3;color:#EAFBF0}
+.ax-s em{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#86EFAC;white-space:nowrap}
+.ax-k{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:16px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.14);font-size:12px;color:#C9CED9}
+.ax-k i{display:inline-block;width:14px;height:10px;margin-right:7px;border-radius:3px;vertical-align:-1px}
+.ax-k .ax-ks{border:1px solid rgba(34,197,94,.7);background:rgba(22,163,74,.35)}
+.ax-k .ax-ko{border:1px solid #4A63FF;background:rgba(35,64,224,.55)}
+.ax-k .ax-nb{color:#8E97AD}
+@media (max-width:900px){.ax-c{grid-auto-flow:row;grid-auto-columns:auto}}
+@media (max-width:640px){.axw{padding:14px 10px 0}.ax{padding:16px 12px 14px}.ax-g{grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);gap:6px}.ax-e{display:none}.ax-l{grid-column:1/-1;margin-top:6px}.ax-s{grid-column:1/-1}.ax-a{font-size:12px}.ax-c{gap:4px}.ax-c>span{min-height:30px;padding:4px 6px;font-size:12px}}
+/* ===== figures: simple pictures; dashed amber slots are filled when the results come ===== */
+.fgw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px;padding:20px 20px 2px}
+.fg{min-width:0;margin:0;padding:18px 20px 16px;border-radius:14px;background-color:#0E1014;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:22px 22px;color:#E8EAF0;font-size:13px;line-height:1.4}
+.fg-wide{grid-column:1/-1}
+.fg-cap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:12px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7E8AA8}
+.fg-w{padding:1px 8px;border:1px dashed rgba(245,158,11,.75);border-radius:999px;color:#FCD34D;font-size:10px;letter-spacing:.05em}
+.fg-k{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:14px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.14);font-size:12px;color:#A9B0BF}
+.fg-k i{display:inline-block;width:12px;height:9px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+.fg-n{margin-top:4px;font-size:11.5px;color:#8E97AD}
+.fg-a{flex:none;align-self:center;justify-self:center;color:#7C8CFF;font-size:15px;line-height:1}
+.fg-r{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.fg-r>.fg-b{flex:1 1 130px}
+.fg-b{min-width:0;padding:7px 10px;border:1px solid rgba(255,255,255,.15);border-radius:8px;background:rgba(255,255,255,.045);color:#E8EAF0;text-align:center}
+.fg-b>b{display:block;margin-bottom:2px;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8E97AD}
+.fg-b>span:not([class]){display:block;margin-top:2px;font-size:11.5px;color:#A9B0BF}
+.fg-v{font-family:'JetBrains Mono',monospace;font-weight:600;color:#FCD34D}
+.fg-m{font-family:'JetBrains Mono',monospace}
+.fg-qq{font-style:italic;color:#fff}
+/* real question (benchmark) */
+.fg-qi{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;border-radius:8px;background:#fff}
+.fg-src{margin-top:5px;font-size:11px;color:#7E8AA8;text-align:center}
+.fg-qa{display:grid;gap:7px;margin-top:12px}
+.fg-qa .fg-b{text-align:left}
+/* bars */
+.fg-bars{display:grid;grid-template-columns:minmax(0,max-content) minmax(50px,1fr) 22px;gap:5px 10px;align-items:center}
+.fg-bl{font-size:12px;color:#C9CED9}
+.fg-bl em{margin-right:6px;font-style:normal;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#7E8AA8}
+.fg-bt{height:11px;border-radius:3px;background:rgba(255,255,255,.06);overflow:hidden}
+.fg-bt i{display:block;height:100%;border-radius:3px}
+.fg-bc{font-family:'JetBrains Mono',monospace;font-size:11.5px;text-align:right}
+.fg-cw{background:#22C55E}.fg-cf{background:#F87171}.fg-cr{background:#94A3B8}.fg-cc{background:#7C8CFF}
+.fg-c1{background:#64748B}.fg-c2{background:#3B5BFF}.fg-c3{background:#8B5CF6}
+.fg-k i.fg-dd,.fg-k i.fg-dp,.fg-k i.fg-dt{width:9px;border-radius:50%}
+.fg-dd{background:#22C55E}.fg-dp{background:#F59E0B}.fg-dt{background:#9AA0A8}
+/* Bronze -> Silver -> Gold */
+.fg-tiers{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1.7fr) 16px minmax(0,1fr);gap:8px;align-items:stretch}
+.fg-tier{min-width:0;padding:10px 12px;border:1px solid rgba(255,255,255,.14);border-top-width:4px;border-radius:10px;background:rgba(255,255,255,.04)}
+.fg-tier h5{margin:0;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:#fff}
+.fg-tier p{margin:2px 0 6px;font-size:12px;color:#A9B0BF}
+.fg-brz{border-top-color:#C8813A}.fg-slv{border-top-color:#B8C2CF}.fg-gld{border-top-color:#E9B949}
+.fg-tk{display:inline-flex;align-items:center;gap:6px;margin:4px 4px 0 0;padding:3px 9px;border:1px solid rgba(255,255,255,.16);border-radius:999px;font-size:11.5px;color:#E8EAF0;white-space:nowrap}
+.fg-tk::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#9AA0A8}
+.fg-tk.fg-sd::before{background:#22C55E}.fg-tk.fg-sp::before{background:#F59E0B}
+.fg-nums{margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#E8EAF0}
+/* page sketches (clean, chunking) */
+.fg-pages{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px}
+.fg-pl{margin-bottom:6px;font-size:11.5px;color:#C9CED9;text-align:center}
+.fg-pg{display:grid;gap:5px;width:190px;max-width:100%;box-sizing:border-box;padding:9px;border-radius:8px;background:#EEF0F3}
+.fg-pg>*{border-radius:3px}
+.fg-x{padding:2px 6px;border:1px dashed #F87171;background:repeating-linear-gradient(135deg,#FDE2E1 0 6px,#FBD0CE 6px 12px);font-size:9.5px;line-height:1.3;color:#B42318}
+.fg-h{height:9px;width:62%;background:#1F2937}
+.fg-ln{height:5px;background:#9CA3AF}
+.fg-sh{width:70%}
+.fg-tb{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px;border:1px solid #16A34A;background:rgba(22,163,74,.25)}
+.fg-tb i{height:7px;background:#fff}
+.fg-kept{box-shadow:0 0 0 2px rgba(34,197,94,.7)}
+.fg-cut{height:0;margin:1px -9px;border-top:2px dashed #7C8CFF;border-radius:0}
+.fg-cut.fg-bad{border-top-color:#EF4444}
+.fg-ch{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.fg-ch>div{flex:1 1 110px;max-width:170px;min-width:0}
+.fg-ch .fg-pg{width:auto}
+.fg-cl{margin-top:6px;font-size:12px;text-align:center;color:#E8EAF0}
+.fg-cl span{display:block;font-size:11px;color:#A9B0BF}
+/* tables */
+.fg-t{width:100%;border-collapse:collapse;font-size:12.5px}
+.fg-t th,.fg-t td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:middle}
+.fg-t thead th{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8E97AD}
+.fg-t thead th+th,.fg-t td{text-align:center}
+.fg-t tbody th{font-weight:500;color:#E8EAF0}
+.fg-t tbody th span{display:block;font-size:11px;font-weight:400;color:#8E97AD}
+.fg-t td{font-family:'JetBrains Mono',monospace;color:#FCD34D}
+.fg-t tr:last-child>*{border-bottom:0}
+.fg-t .fg-m{font-family:'JetBrains Mono',monospace;font-size:12px}
+/* one question's path */
+.fg-path{display:grid;grid-template-columns:minmax(0,1.25fr) 16px minmax(0,1fr) 16px minmax(0,1.15fr);gap:8px;align-items:stretch}
+.fg-path+.fg-path{margin-top:12px}
+.fg-path .fg-b{text-align:left;font-size:12.5px}
+.fg-chunks{display:grid;gap:4px;margin-top:4px}
+.fg-chunks i{display:block;padding:2px 6px;border:1px dashed rgba(255,255,255,.25);border-radius:5px;font-style:normal;font-size:11px;color:#A9B0BF}
+.fg-s{display:inline-block;margin:0 0 0 4px;padding:0 6px;border-radius:4px;background:rgba(124,140,255,.25);font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#C7D0FF}
+/* quality vs cost */
+.fg-plot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 8px}
+.fg-ya{align-self:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;color:#A9B0BF}
+.fg-area{position:relative;height:180px;border-left:1px solid rgba(255,255,255,.4);border-bottom:1px solid rgba(255,255,255,.4)}
+.fg-gl{position:absolute;left:0;right:0;top:45%;border-top:2px dashed #22C55E}
+.fg-gl em{position:absolute;right:4px;top:-18px;font-style:normal;font-size:11px;color:#86EFAC}
+.fg-zone{position:absolute;left:6px;top:6px;width:40%;height:calc(45% - 10px);box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:4px;border:1px dashed rgba(34,197,94,.55);border-radius:8px;background:rgba(34,197,94,.1);font-size:11px;line-height:1.3;color:#BBF7D0;text-align:center}
+.fg-xa{grid-column:2;font-size:11px;color:#A9B0BF;text-align:right}
+/* harness loop */
+.fg-loop{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.fg-st{min-width:0;padding:8px 6px;border:1px solid rgba(255,255,255,.15);border-radius:8px;background:rgba(255,255,255,.045);text-align:center;font-size:12px;line-height:1.3}
+.fg-st>b{display:flex;align-items:center;justify-content:center;width:22px;height:22px;margin:0 auto 4px;border-radius:50%;background:#2A2F3A;font-family:'Space Grotesk',sans-serif;font-size:12px;color:#fff}
+.fg-st>em{display:block;margin-top:4px;font-style:normal;font-size:10.5px;color:#A5B4FF}
+.fg-back{grid-column:2/6;height:14px;margin-top:-4px;border:2px dashed rgba(124,140,255,.6);border-top:0;border-radius:0 0 10px 10px}
+.fg-bk{grid-column:2/6;margin-top:-4px;text-align:center;font-size:11.5px;color:#A5B4FF}
+/* tokens */
+.fg-tok{display:grid;gap:6px}
+.fg-tl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:12px;color:#C9CED9}
+.fg-trk{display:flex;gap:2px}
+.fg-trk i{flex:0 0 calc(12.5% - 2px);height:20px;border-radius:3px;background:#475063}
+.fg-trk i.fg-sk{background:#3B5BFF}
+.fg-tok .fg-tl+.fg-trk{margin-bottom:6px}
+/* waterfall */
+.fg-wf{position:relative;display:grid;gap:10px;padding-top:2px}
+.fg-wl{margin-bottom:3px;font-size:12px;color:#C9CED9}
+.fg-wt{position:relative;height:26px;border-radius:4px;background:rgba(255,255,255,.04)}
+.fg-wt i{position:absolute;top:4px;bottom:4px;border-radius:3px;background:#64748B}
+.fg-wt i.fg-ag{background:#3B5BFF}.fg-wt i.fg-mg{background:#8B5CF6}
+.fg-wt.fg-par{height:38px}
+.fg-wt.fg-par i.fg-ag{bottom:auto;height:8px}
+.fg-lim{position:absolute;top:0;bottom:0;left:83.3%;border-left:2px dashed #F87171}
+.fg-lim em{position:absolute;top:0;right:6px;font-style:normal;font-size:10.5px;color:#FCA5A5;white-space:nowrap}
+/* migration */
+.fg-ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fg-ab .fg-b{text-align:left}
+.fg-mx{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:11.5px;color:#A9B0BF}
+.fg-dn{margin:6px 0;text-align:center;color:#7C8CFF}
+.fg-gate{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.fg-dia{padding:9px 14px;border:1px solid #F59E0B;border-radius:8px;background:rgba(245,158,11,.12);text-align:center;font-size:12.5px;color:#FDE68A}
+/* modifiers last, so they win */
+.fg-ok{border-color:rgba(34,197,94,.55);background:rgba(22,163,74,.16)}
+.fg-no{border-color:rgba(248,113,113,.6);background:rgba(220,38,38,.15)}
+.fg-us{border-color:#4A63FF;background:rgba(35,64,224,.3)}
+.fg-tbd{border-style:dashed;border-color:rgba(255,255,255,.28);background:transparent}
+@media (max-width:900px){.fg-tiers{grid-template-columns:1fr}.fg-tiers>.fg-a{transform:rotate(90deg)}.fg-loop{grid-template-columns:repeat(3,minmax(0,1fr))}.fg-back{display:none}.fg-bk{grid-column:1/-1;margin-top:2px}}
+@media (max-width:760px){.fg-path{grid-template-columns:1fr}.fg-path>.fg-a{transform:rotate(90deg)}}
+@media (max-width:640px){.fg-pages{flex-direction:column}.fg-pages>.fg-a{transform:rotate(90deg)}.fgw{gap:10px;padding:14px 10px 0}.fg{padding:14px 12px 12px}.fg-ab,.fg-gate{grid-template-columns:1fr}.fg-t th,.fg-t td{padding:6px 4px}.fg-loop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@keyframes tfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tph{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr);gap:20px 32px;padding:26px 28px;border-bottom:1px solid #EAEAE5;background:linear-gradient(180deg,#FBFBF9,#fff)}
+.tph h3{margin:6px 0 0;font-size:30px;line-height:1.15;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.tph p{margin:8px 0 0;color:#3A3E45}
+.pbox{align-self:center}
+.pbar{display:flex;height:10px;border-radius:999px;background:#EDEDE9;overflow:hidden}
+.pbar .g{background:#16A34A}.pbar .y{background:#F59E0B}
+.pnum{margin-top:10px;font-size:14px;color:#3A3E45}
+.pnum b{font-family:'Space Grotesk',sans-serif;font-size:24px;color:#111318;margin-right:2px}
+.where{margin-top:6px;font-size:13px;color:#5E636B}
+.tks{padding:18px 20px 22px;display:grid;gap:10px}
+.tk{border:1px solid #E3E3DE;border-left:4px solid #C4C7CE;border-radius:12px;background:#FAFAF8}
+.tk.done{border-color:#CFE9D8;border-left-color:#16A34A;background:#F3FAF5}
+.tk.prog{border-color:#F6E2B5;border-left-color:#F59E0B;background:#FFFAEE}
+.tk summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 18px}
+.tk summary::-webkit-details-marker{display:none}
+.tk summary::after{content:"+";margin-left:4px;width:22px;text-align:center;color:#9AA0A8;font-size:18px;line-height:1}
+.tk[open] summary::after{content:"–"}
+.tdot{flex:none;width:10px;height:10px;border-radius:50%;background:#C4C7CE}
+.tk.done .tdot{background:#16A34A}.tk.prog .tdot{background:#F59E0B}
+.tn{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:#5E636B}
+.tt{flex:1;font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;color:#111318}
+.tkb{padding:0 22px 18px 52px}
+.tw{margin:0;font-size:15px;line-height:1.55;color:#22252B}
+.tq{padding:1px 0 1px 14px;border-left:3px solid #B8C3F5}
+.tq .lab{margin-bottom:4px;color:#2340E0}
+.tq p{margin:0;font-size:15px;line-height:1.55;color:#22252B}
+.th{margin-top:14px}
+.th .lab{margin-bottom:6px}
+.tk.done .th .lab{color:#0B6B3F}
+.chk{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.chk li{position:relative;padding-left:24px;font-size:14px;line-height:1.55;color:#22252B}
+.chk li::before{position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.chk li.ok::before{content:"✓";background:#16A34A;color:#fff}
+.chk li.no::before{content:"";box-sizing:border-box;border:2px solid #C4C7CE;background:#fff}
+.tr{margin-top:14px;padding:11px 14px;border-radius:10px;background:#fff;border:1px solid #E3E3DE;font-size:14px;line-height:1.55;color:#22252B}
+.tk.done .tr,.tk.prog .tr{border-color:#BFE3CC}
+.tr b{display:block;margin-bottom:2px;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#0B6B3F}
+.tf{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:900px){.tph{grid-template-columns:1fr}.tkb{padding-left:22px}}@media (max-width:640px){.tph{padding:20px 16px}.tks{padding:14px 10px 18px}.tk summary{gap:8px;padding:12px}.tt{font-size:16px;min-width:0;overflow-wrap:anywhere}.tkb{padding:0 14px 16px}code{white-space:normal;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+
+<header style="border-bottom:1px solid #E3E3DE">
+<div class="wrap" style="padding-top:18px;padding-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px">
+<div style="display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px"><span style="width:10px;height:10px;border-radius:2px;background:#2340E0"></span>IVECO AI Platform<span style="color:#5E636B;font-weight:500">/ Project Description</span></div>
+<nav style="display:flex;flex-wrap:wrap;gap:4px 26px;font-size:14px;font-weight:500">
+<a href="#asks" style="color:#3A3E45">Steps &amp; tasks</a>
+</nav>
+</div>
+</header>
+
+<main class="wrap">
+
+<div style="padding:88px 0 72px">
+<div class="mono" style="font-size:13px;font-weight:600;letter-spacing:.06em;color:#2340E0">IVECO · ENTERPRISE AI RUNTIME OPTIMIZATION · DEC 2026</div>
+<h1 style="margin:20px 0 0;max-width:900px;font-size:68px;line-height:1.02;letter-spacing:-0.035em">Project Description</h1>
+<p style="margin:24px 0 0;max-width:720px;font-size:19px;line-height:1.55;color:#3A3E45">We build an <strong>end-to-end pipeline</strong> for IVECO's IT AI Platform: documents of every format become searchable knowledge, and several agents answer employees' questions in <strong>under ~20 seconds</strong>. Each step is measured on <strong>quality, latency and cost</strong>, so IVECO can pick the best trade-off and reuse it in other projects.</p>
+<figure class="bp" id="big-picture" aria-label="Big picture: the whole system, end to end">
+<figcaption class="bp-cap"><span class="bp-ti">Big picture · end to end</span><span class="bp-sub">How the 10 steps fit together. Click a block to open its step below, or a rose letter to see IVECO's problem.</span></figcaption>
+<div class="bp-g">
+<div class="bp-lab" style="grid-area:1/1">Foundation<small>before everything</small></div>
+<div class="bp-n" data-s="s1" style="grid-area:1/2/2/7"><a class="bp-t" href="#s1"><i>1</i>Platform</a><p>A copy of IVECO's IT AI Platform: Web UI → Gateway → Agentic Harness → approved models · 16 containers · real Azure services</p><div class="bp-f"><span class="bp-p"></span><span class="bp-ivp"></span></div></div>
+<div class="bp-n" data-s="s2" style="grid-area:1/8/2/11"><a class="bp-t" href="#s2"><i>2</i>Benchmark</a><p>98 questions with expected answers, to measure every step</p><div class="bp-f"><span class="bp-p"></span><span class="bp-ivp"></span></div></div>
+<div class="bp-lab" style="grid-area:2/1">Offline<small>prepare the knowledge</small></div>
+<div class="bp-n bp-io" style="grid-area:2/2"><b>Sources</b><p>IVECO Italy · FPT Industrial · uploads</p></div>
+<span class="bp-a" style="grid-area:2/3">→</span>
+<div class="bp-n" data-s="s3" style="grid-area:2/4"><a class="bp-t" href="#s3"><i>3</i>Data extraction</a><p>Extract → Bronze → detect · normalize · parse · clean · tables → Silver</p><div class="bp-f"><span class="bp-p"></span><span class="bp-ivp"></span></div></div>
+<span class="bp-a" style="grid-area:2/5">→</span>
+<div class="bp-n" data-s="s4" style="grid-area:2/6"><a class="bp-t" href="#s4"><i>4</i>Indexing</a><p>chunk · embed · index; methods compared on quality, latency and cost</p><div class="bp-f"><span class="bp-p"></span><span class="bp-ivp"></span></div></div>
+<span class="bp-note" style="grid-area:2/8/3/11">Runs when documents arrive or change.</span>
+<span class="bp-v" style="grid-area:3/6">↓ written by 4</span>
+<div class="bp-lab" style="grid-area:4/1">Knowledge</div>
+<div class="bp-kb" style="grid-area:4/2/5/11"><b>Knowledge bases · Gold</b>vehicles · engines · services <span>— vectors in Qdrant · table records in Postgres</span></div>
+<span class="bp-v" style="grid-area:5/4/6/9">↑ read by 5, inside every agent</span>
+<div class="bp-lab" style="grid-area:6/1">Online<small>answer a question</small></div>
+<div class="bp-n bp-io" style="grid-area:6/2"><b>Question</b><p>Italian or English</p></div>
+<span class="bp-a" style="grid-area:6/3">→</span>
+<div class="bp-n bp-fr" data-s="s7" style="grid-area:6/4/7/9"><a class="bp-t" href="#s7"><i>7</i>Agents &amp; Skills</a><p>The router plans the work and loads only the needed Skills; one agent per knowledge base, in parallel.</p><div class="bp-f"><span class="bp-p"></span><span class="bp-ivp"></span></div>
+<div class="bp-in"><span class="bp-mini">Router<small>+ Skills</small></span><span class="bp-a">→</span><div class="bp-n" data-s="s5"><a class="bp-t" href="#s5"><i>5</i>RAG</a><p>retrieve + rerank · answer with sources</p><div class="bp-f"><span class="bp-p"></span><span class="bp-ivp"></span></div></div><span class="bp-a">→</span><div class="bp-n" data-s="s6"><a class="bp-t" href="#s6"><i>6</i>LLM Gateway</a><p>approved models · cheapest good-enough per task</p><div class="bp-f"><span class="bp-p"></span><span class="bp-ivp"></span></div></div><span class="bp-a">→</span><span class="bp-mini">Aggregate<small>one answer</small></span></div>
+</div>
+<span class="bp-a" style="grid-area:6/9">→</span>
+<div class="bp-n bp-ans" style="grid-area:6/10"><b>Answer</b><p>one answer, with sources</p></div>
+<div class="bp-n bp-lat" data-s="s8" style="grid-area:7/2/8/11"><a class="bp-t" href="#s8"><i>8</i>Latency</a><p>From question to answer in &lt; ~20 s: a time budget for every stage, and speed-ups</p><div class="bp-f"><span class="bp-p"></span><span class="bp-ivp"></span></div></div>
+<div class="bp-lab" style="grid-area:8/1">Later<small>change · deliver</small></div>
+<div class="bp-n" data-s="s9" style="grid-area:8/2/9/7"><a class="bp-t" href="#s9"><i>9</i>Migration</a><p>When a model changes: adapt the prompt → benchmark old vs new → business approves → switch (acts on 6 and 7)</p><div class="bp-f"><span class="bp-p"></span><span class="bp-ivp"></span></div></div>
+<div class="bp-n" data-s="s10" style="grid-area:8/8/9/11"><a class="bp-t" href="#s10"><i>10</i>Evaluation &amp; delivery</a><p>Security, extensibility and load tests → report and recommendations for IVECO</p><div class="bp-f"><span class="bp-p"></span><span class="bp-ivp"></span></div></div>
+</div>
+<div class="bp-k"><span><i class="bk done"></i>Done</span><span><i class="bk prog"></i>In progress</span><span><i class="bk todo"></i>Not started</span><span><b class="bp-l ok">A</b>IVECO's problem, solved</span><span><b class="bp-l">B</b>met, not solved yet</span><span><b class="bp-l todo">E</b>not reached yet</span></div>
+</figure>
+</div>
+
+<!-- ASKS -->
+<section id="asks">
+<div class="num">01</div>
+<h2>What IVECO asked for, and how we build it</h2>
+<p class="lead">Ten steps in build order: IVECO's needs, plus the steps they depend on. Each card shows the architecture <b>(left)</b> and why we need it <b>(right)</b>. <b>Click a card</b> for its tasks: what is done, how we built it, and what is next.</p>
+<div class="tlegend"><span><i class="d done"></i>Done</span><span><i class="d prog"></i>In progress</span><span><i class="d todo"></i>Not started</span><span class="tl-ivp"><i></i>IVECO's problem: where we solve it, and how</span></div>
+
+<nav class="stepnav" aria-label="Steps">
+<a href="#s1" class="s-done" title="Done · 6 / 6 done"><i>1</i>Platform<span class="nb"><span class="g" style="width:100.0%"></span><span class="y" style="width:0.0%"></span></span></a>
+<a href="#s2" class="s-done" title="Done · 4 / 4 done"><i>2</i>Benchmark<span class="nb"><span class="g" style="width:100.0%"></span><span class="y" style="width:0.0%"></span></span></a>
+<a href="#s3" class="s-done" title="Done · 9 / 9 done"><i>3</i>Data extraction<span class="nb"><span class="g" style="width:100.0%"></span><span class="y" style="width:0.0%"></span></span></a>
+<a href="#s4" class="s-todo" title="Not started · 0 / 7 done"><i>4</i>Indexing<span class="nb"><span class="g" style="width:0.0%"></span><span class="y" style="width:0.0%"></span></span></a>
+<a href="#s5" class="s-todo" title="Not started · 0 / 6 done"><i>5</i>RAG<span class="nb"><span class="g" style="width:0.0%"></span><span class="y" style="width:0.0%"></span></span></a>
+<a href="#s6" class="s-todo" title="Not started · 1 / 5 done"><i>6</i>Model comparison<span class="nb"><span class="g" style="width:20.0%"></span><span class="y" style="width:0.0%"></span></span></a>
+<a href="#s7" class="s-todo" title="Not started · 1 / 6 done"><i>7</i>Skills<span class="nb"><span class="g" style="width:16.7%"></span><span class="y" style="width:0.0%"></span></span></a>
+<a href="#s8" class="s-todo" title="Not started · 2 / 5 done"><i>8</i>Latency<span class="nb"><span class="g" style="width:40.0%"></span><span class="y" style="width:0.0%"></span></span></a>
+<a href="#s9" class="s-todo" title="Not started · 0 / 5 done"><i>9</i>Migration<span class="nb"><span class="g" style="width:0.0%"></span><span class="y" style="width:0.0%"></span></span></a>
+<a href="#s10" class="s-todo" title="Not started · 0 / 4 done"><i>10</i>Evaluation<span class="nb"><span class="g" style="width:0.0%"></span><span class="y" style="width:0.0%"></span></span></a>
+</nav>
+
+<div class="flowmap">
+
+<div class="phase"><span class="pd"></span><span class="pt">Foundation · before everything</span></div>
+
+<!-- STEP 1 · PLATFORM -->
+<article class="st s-done" id="s1" data-k="plat">
+<div class="rail"><span class="node">1</span></div>
+<div class="stc">
+<div class="vis">
+<div class="cap">Architecture · IT AI Platform mock-up</div>
+<div class="dg">
+<div class="n"><b>Web UI</b>users</div>
+<span class="ar">→</span>
+<div class="n hot"><b>Gateway</b>nginx + identity</div>
+<span class="ar">→</span>
+<div class="n"><b>Core API</b>Agentic Harness</div>
+<span class="ar">→</span>
+<div class="n"><b>Engine Adapter</b>approved models</div>
+</div>
+<div class="cmp"><span class="k">16 containers · real Azure</span><span class="c">Service Bus</span><span class="c">Table Storage</span><span class="c">Key Vault</span><span class="c">Blob</span><span class="c">Translator</span><span class="c">App Insights</span></div>
+</div>
+<div class="txt">
+<div class="need-k" style="color:#5E636B">Not a separate IVECO need · everything runs on it</div>
+<h3>Platform mock-up</h3>
+<div class="pw">
+<div class="p why"><b>Why we need it</b>We have no access to IVECO's platform, and results only help IVECO if measured on the same architecture.</div>
+<div class="w what"><b>What it does</b>A copy of IVECO's IT AI Platform: one container per component, same names and calls, real Azure services.</div>
+</div>
+<div class="foot"><span class="pill done">Done · 6 / 6 done</span><button class="go" type="button" aria-expanded="false" aria-controls="p-plat">See the <b>6</b> tasks <i>→</i></button></div>
+</div>
+</div>
+<div class="tpanel" id="p-plat" data-k="plat" hidden>
+<div class="tbk"><button class="back" type="button">← Back</button><span class="tcap">Step 1 of 10 · Platform · all tasks</span></div>
+<div class="tph">
+<div>
+<div class="need-k" style="color:#5E636B">Not a separate IVECO need · everything runs on it</div>
+<h3>Platform mock-up <span class="pill done">Done</span></h3>
+<p>A working copy of IVECO's IT AI Platform; every later step runs on it.</p>
+</div>
+<div class="pbox">
+<div class="pbar"><span class="g" style="width:100.0%"></span><span class="y" style="width:0.0%"></span></div>
+<div class="pnum"><b>6</b> of 6 done</div>
+<div class="where">Code: <code>~/iveco-ai-runtime</code> on the VM · local copy: <code>iveco-ai-runtime/</code> (same paths)</div>
+</div>
+</div>
+<div class="axw">
+<figure class="ax" aria-label="IVECO's architecture and ours, layer by layer">
+<div class="ax-cap">Architecture · IVECO vs ours</div>
+<p class="ax-sum">Same layers, names and calls; only the parts that are not free are replaced.</p>
+<div class="ax-g">
+<span class="ax-e"></span><div class="ax-h">IVECO<small>IT AI Platform · Azure</small></div><span class="ax-x"></span><div class="ax-h ax-ho">Ours<small>1 Azure VM · 16 containers · zero budget</small></div>
+<div class="ax-l">Entry</div><div class="ax-c"><span>Application Gateway</span><span>Entra ID</span></div><div class="ax-a">→</div><div class="ax-c ax-o"><span>nginx</span><span>identity service</span></div>
+<div class="ax-l">APIs</div><div class="ax-s"><b>Core API · Core Durable · Indexing API · Core API Integration · UI Backend</b><em>Same · 1 container each</em></div>
+<div class="ax-l">Models</div><div class="ax-c"><span>LLM Engine Adapter</span><span>Azure OpenAI</span><span>Nebuly</span></div><div class="ax-a">→</div><div class="ax-c ax-o"><span>LiteLLM</span><span>Gemini · Groq</span><span>Langfuse</span></div>
+<div class="ax-l">Data</div><div class="ax-c"><span>AI Search</span><span>Azure SQL</span><span>Document Intelligence</span></div><div class="ax-a">→</div><div class="ax-c ax-o"><span>Qdrant</span><span>Postgres</span><span>our extractors</span></div>
+<div class="ax-l">Services</div><div class="ax-s"><b>Service Bus · Key Vault · Blob · Table Storage · Translator · App Insights</b><em>Same · real Azure</em></div>
+<div class="ax-l">Jobs</div><div class="ax-c"><span>Logic Apps</span><span>Container Apps crawler</span></div><div class="ax-a">→</div><div class="ax-c ax-o"><span>YAML workflows</span><span>isolated crawler</span></div>
+</div>
+<figcaption class="ax-k"><span><i class="ax-ks"></i>Same in both</span><span><i class="ax-ko"></i>Our free replacement, same role</span><span class="ax-nb">Not built (needs IVECO's tenant or a paid plan): Teams app · Bing · SharePoint · AWS</span></figcaption>
+</figure>
+</div>
+<div class="tks">
+
+<div class="tk done">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 1.1</span><span class="tt">Infrastructure in Azure</span><span class="pill done">Done</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>A machine that runs the whole platform.</dd><dt class="k-d">Idea</dt><dd>All compute in the cloud, on student credit and free tiers (zero budget).</dd><dt class="k-i">Implementation</dt><dd>Azure VM (B2s_v2) with Docker: LiteLLM, Qdrant, Postgres, Redis; Langfuse for traces.</dd></dl>
+</div>
+
+<div class="tk done">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 1.2</span><span class="tt">One container per IVECO component</span><span class="pill done">Done</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Copy every part of IVECO's IT AI Platform.</dd><dt class="k-d">Idea</dt><dd>Copy IVECO's architecture 1:1, so every result is valid for IVECO too.</dd><dt class="k-i">Implementation</dt><dd>One container per component, same names and calls; free replacements: nginx, identity service, YAML workflows.</dd><dt class="k-r">Result</dt><dd>16 containers on the VM.</dd></dl>
+</div>
+
+<div class="tk done">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 1.3</span><span class="tt">Real Azure services</span><span class="pill done">Done</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Use the real Azure services, like IVECO.</dd><dt class="k-d">Idea</dt><dd>Real services where free; otherwise a replacement with the same interface.</dd><dt class="k-i">Implementation</dt><dd>Service Bus, Table Storage, Key Vault, Blob, Translator, Application Insights.</dd></dl>
+</div>
+
+<div class="tk done">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 1.4</span><span class="tt">Security from the start</span><span class="pill done">Done</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Build safety into the platform from day one.</dd><dt class="k-d">Idea</dt><dd>Secrets never in git or in images; each component gets only what it needs (least privilege).</dd><dt class="k-i">Implementation</dt><dd>Keys in Key Vault, secrets only in memory, isolated crawler, locked packages and images.</dd></dl>
+</div>
+
+<div class="tk done">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 1.5</span><span class="tt">Tests</span><span class="pill done">Done</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Prove every component works before we build on it.</dd><dt class="k-d">Idea</dt><dd>Fast offline tests for the logic, real-service tests for the connections (test pyramid).</dd><dt class="k-i">Implementation</dt><dd>3 test suites: offline, end-to-end with Azure, edge and network.</dd><dt class="k-r">Result</dt><dd>46 / 46 · 26 / 26 · 24 / 24 passed.</dd></dl>
+</div>
+
+<div class="tk done">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 1.6</span><span class="tt">Measured, backed up, documented</span><span class="pill done">Done</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Run the platform for real, safely.</dd><dt class="k-d">Idea</dt><dd>Only a real run shows the real problems: measure first, then fix.</dd><dt class="k-i">Implementation</dt><dd>Measured on the VM, 3 bugs fixed, automatic backups, System-Guide, GitHub.</dd><dt class="k-r">Result</dt><dd>Peak memory 2.3 of 7.9 GB · answers under 20 s.</dd></dl>
+</div>
+
+</div>
+<div class="tbk end"><button class="back" type="button">← Back to the card</button></div>
+</div>
+</article>
+<div class="hand"><div class="rail"><span class="ah"></span></div><div class="ht"><span>hands over</span>a running copy of IVECO's platform</div></div>
+
+<!-- STEP 2 · BENCHMARK -->
+<article class="st s-done" id="s2" data-k="bench">
+<div class="rail"><span class="node">2</span></div>
+<div class="stc">
+<div class="vis">
+<div class="cap">Architecture · Benchmark</div>
+<div class="dg">
+<div class="stack"><span class="glab">Public pages</span><div class="n">IVECO Italy</div><div class="n">FPT Industrial</div></div>
+<span class="ar">→</span>
+<div class="n hot"><b>98 questions</b>56 IT · 42 EN</div>
+<span class="ar">→</span>
+<div class="n"><b>248 facts</b>expected answers</div>
+<span class="ar">→</span>
+<div class="n ok"><b>Validator</b>98 / 98 ✓</div>
+</div>
+<div class="cmp"><span class="k">10 categories</span><span class="c">text</span><span class="c">tables</span><span class="c">complex tables</span><span class="c">icons</span><span class="c">CMS cards</span><span class="c">charts</span><span class="c">several KBs</span><span class="c">services</span><span class="c">compare</span><span class="c">no answer</span></div>
+</div>
+<div class="txt">
+<div class="need-k">E-mail · data</div>
+<h3>Benchmark</h3>
+<div class="pw">
+<div class="p"><b>Problem today</b>IVECO Italy Line-up tables and FPT engine datasheets (for example F1A) are not indexed correctly.</div>
+<div class="w"><b>IVECO wants</b>Questions with expected answers, built from these public pages, to measure every method.</div>
+</div>
+<div class="foot"><span class="pill done">Done · 4 / 4 done</span><button class="go" type="button" aria-expanded="false" aria-controls="p-bench">See the <b>4</b> tasks <i>→</i></button></div>
+</div>
+</div>
+<div class="tpanel" id="p-bench" data-k="bench" hidden>
+<div class="tbk"><button class="back" type="button">← Back</button><span class="tcap">Step 2 of 10 · Benchmark · all tasks</span></div>
+<div class="tph">
+<div>
+<div class="need-k">E-mail · data</div>
+<h3>Benchmark <span class="pill done">Done</span></h3>
+<p>98 questions with expected answers, to measure every later step.</p>
+</div>
+<div class="pbox">
+<div class="pbar"><span class="g" style="width:100.0%"></span><span class="y" style="width:0.0%"></span></div>
+<div class="pnum"><b>4</b> of 4 done</div>
+<div class="where">File: <code>eval/ground_truth/tech_qa.jsonl</code></div>
+</div>
+</div>
+<div class="fgw">
+<figure class="fg">
+<div class="fg-cap">Task 2.2 · a real question · C4-01</div>
+<img class="fg-qi" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjIAAAEbCAMAAAD3WZ4IAAAAwFBMVEX//////+3//7/9//3v//zH///+/v79/f39/vv9/P38/fv7+/v4/fn6+vr4+Pjz9fTz8/Pw8PDw7/Dv8O/u7u779ML+3pL7tVrp6+nl5eXf4uGj5vjHzMWyr6hrvvB7pYHCllyAmHRxnFxvk15nlF1lkVS+Yg2nTwB1dnBjcGBgX1s6kLtUhk5VeU1BdlpRZE9RVFA+Xj0UW5JXRTc7QDpwHwRQAAAqPDYhJysWExYdAAAAIXIAAFAAACsAABEAAABJNtPKAAATC0lEQVR42u3dC1va2hIGYBC5JRD0aJGERKQIhiA7gQaCXMz//1dnZlbCpa1a7e4ukm+eFjAECeR11qzcVi6HQCAQCAQCgTjFuImTWJ0/qPu2TB/E6+L+s3vz5fJ3y/h5ep7Lnc15ymZED9WL5UWIEyfz9PQUx89PT1Mi88yPN2zmbBbHt/vP7s33ZZbqIDLPT0thJC9+elqBTBaCVvyI7x/iaS73Zc63kl6mhf1nd48oAbVlvgJNYVdLupUXI7JIhkBQzqDbaLlu/5SMckKo1m31kDLSCGQyTYaqFLYwExk/kmkupelq0iwJmTnIZJlMU36gFFIUOz8hc6Nq3LOUTOWOyx9V/m7a+DqzRUZ1iYqip8Atz9tkJEa5pPxdg0zGyHD3h8XIlF3p8tOGKSHDLxltWzVE9hqmtF1SkWx7eb38VdkIZDJby/AmvEqykUVKkzc72dRhmoJMxsvfgybpRzIHm/J4u4wqf7EpL7ud7PWdKnx5E03xJ2QOdhio7TLTAnYYIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBALxZ+MagXhHMJks/7kgY3zkGwMZBMiADMiADMiADMiADMiADAJkQAZkQAZkQAZkQAZkQAZkQAYBMiADMtkh05yvi83lusgP2vlBHB/b9dJA5siWJ//A1xQZxKOK+j8dLo/sGiMgc2TLc7OUyxnN1p3lqng2XxVzD0d2JU+QOa7FOZtNZ8n4CM+3yRRkGZB5JQbrthDJz+Q65vRgkNABGZD5ae27HOUPsgzVvyP0mEDmlSSTXIb8bL52qJY5RjEgc1yf/YvjOPPNbZGlqB7Tiqag/AWZV3vZs+12mU17ll7SHmRA5pN/YyCDABmQARmQARmQARmQARmQQYAMyIAMyIAMyIAMyIAMyIAMyCBABmRA5s99AQhckRNZBl8bPju+Nnx2fG347PjaXoqHTftGhqW/i6c3clzq6pyHn9+MznO5LzP6MTm0ubl7nJ+t27mbeJSTc//ys/g211yuznP5Bzntornkk47veOR6mmt6Tg/VYfb2fM2z8zvyj/x85UGOg73ZHQ3Lb/48Le6e239nkDkOMk1Zkw/x7U288jxvdD6IF96cVldz+Rx8S046by43/rdlcgL6gDgM4mmhuZzKCTpTXr23uZvl9FxmVU5u5XzkTTvX9OjXRZ67R2bl+Uv21ZzzvHtkKoN47X2TiclzB+8MMkdBRlZ3kxJGsuKavObPaPXy9JzKQWql3j2p8/zoB8ota/WCweaJ1ie/6EESB5MhDUKmOV8s5XfKrzrbkRklv/EmXmxu98k0JXE9sJD959J3BpmjICMrRf2fOo6TyLkyv8hZftT4pKmjXUjX63LanAebNp8qSs/fKTnd5bSgnl3RehcylI7UCcg/kuG0xk2cozJVSiYRqpo/ee7gnT8dGcMonSIZLkkUHTmx7y5Zf7KGk1tV12w4efCpf7PVzcaZjx7oKVrbzTmlJWpGkgsaECiaeKdEFAdS03xPhoMKFppVJu6TGan32D6XvvNnJFOyHefyFMnQjcNrnVaXabYKSZZpHWQZRnNHFQWf/VfMPay/rYqzKb0oT61RXlqkQZofaF3TlG9c3FC9w/9/JLPy5tz2qKLo9rss88WZ01Klz6XvfPRkjOtWyziYYju24Vj1UyRDVcO2unihlhkskjWcrFiaOoilRE5P/0uTE79eJt8SFA5e2/KrpKd1RjdJK0hvotJN4ftaZsYnMSfPHb7zEZO5vNSvL/Z+bkmGKTsvLJAdH8bwU5Gh1aPqzbTHFO16TMnf981yQ52c9Fo6JIJTg+QBeo3Pp48ekGFPt2fzje95M54uZGiWjfSGpIMu2WZNb7hUaYfeWfXGaJ7l/nMH73zMZC5yl41dznEck8sYq2uVT5CM9Jhzue12mcEL22XW6Z/62VxKoHVbHqgu9iGZsxl32qeqGi4mZNQ2l/O0szRVUwfxKClu0u0y9Kb57XOH7/xZyFCbxA3Sxcu1zKclg62/f4KM5djcRJUd54UUAzIgs0+GUouZVr+vdafKHIZpyX25BDKZJWM7lkZ35hv9ays8zDKBCTJZJeNYJal+X00xIAMyOzImmaE2ybRABmR+sZaxHa5+W2+QMYcRxyJ+kvvIbYFMZskYNq/9t8gkUTetbH9tILMNkAEZkAGZf59Mo2XuwjJ/KaxkvpYBMhkk8xtRvwAZkAEZkHmTjNEyPxxomDJf/v5qdkH5CzIgAzLvIGO23hvUY1IPLjWQySCZkl5/fxjq9hK1DHpM6DGBzJtkNOPio3F1DTKZrGVal9swrb0fXo5ry1IPGmWQyXiPCfuYQAZkQOY/IGM5zktFsWE7EnZ6j1oGZIwLx7lyzBdqFBzICTI/kJGzmC5eOs8AZEDmOzLJWUzGSyfYggzIHJAxqU1ScKwXdgRcOy5HEC/k3v3LVxUBmb9LZnsO/ytFrW5aErat7lvYx5RdMqXkHP7LV8+XRMMEMimZ5Bx+/bVz+EEGZPbIOPZe9QsyIPMKGdO0uCGy7Nab5/BzJ9wNDqJ7DTKZ/eyOnVS/+Nrw2X8tWo6t42vDZ8fXhs+OwNeGz46vDZ8dXxs+O742fHZ8bfjs+Nrw2RG/9rVlfNBnRDb+0q4/+2cvVyoaRV0rV6tVvVrVjEajVqs1rq4aRr1eq9AshUIhlysVKpUK3++CpvMdyGSMTLVKZMo6aSnrWs0w1bkDHQ7HqgmZUqG0JbMnpFTQtIJwAplMkaEMU+YEU603TNvpjin6PYqvX7tdMsMgSmSFolJQSWbPzN8FAzJ/JypKTL1hOd3+Y//+6y66HVuRKYkOglPK7bdEpRJTQsOUNTK1mhQxV7Y73uci0bEbikxJkakUVBGTkqlUVH0DMhkjo+tV48oeP379IbpOi0FUahyarmtlSklUwHBDVVFlc02rgEzWeky6Ua3XrO649yoZ0qETF8FTa1B/6qrVuubrWF3VQCZjZKivVNcbtj/++pNwLCajCRmdwDQs7lB19sOxQCZrZOp13TDdSa/7o5hex+IcUiqXdF0vG1Qgq64U96Y45M4GmcyR0epXzsQf9nr97+LxsStnqpSkQ2U77pAbr979/b16VqLvgEzGyFCOaThBEIaTn0RPxssuVapVy/WCn84y6YBMxshU67rlEhlOM5Q/7jnZJJVwb+x1uFIpadULxwsCfzx+3EaaikIXZLLWMOmGTTmG0EyGvTRUXdMdBy5XKlT5mq7MEvm8dXg8JDvMi1mFQ5DJ2naZBl/MgVqdReh7EsFkknSfEjJlzaZZhl4QRYHvq1nCyZhrGiLjgUzWssxVN7Bt4hAG3pCD9ISccYjM48RzhIwz7FgdL9zNE4ZRxGj692EAMhkjYximdUn17+KADCWRHpMJhIx+aV5SwaPIeDSbzBKGYyIzCUEma1nGqNevO9wuhYTBS8mQh69f+ykZXavZLrVLioyXzBJNqKIBmeyRqeoGZ5BFFLKXHRm/R2RCR3pMWvl/DjdGKhOlZIgVskwWyWh6wxYDAeePnYcdmXJZq1rdhIz3PZkIZDJGplKpX1ApE1FvyEt6TNzmRKphSrMM9ZkCnrg3Cxc8/X4fWSZ7WaZumF3msEjI8BYaf9yTfQO+1DK5Ur3hUMkbLZhMkmVonj7vOfDRY/qdhc7P4lu+u1vGz9Pzz/HZqZSxh5NJyD0mz/d9qlXu012UCZlSVbM6/iSURESz8PY84cIbgUHmtxb6Jo6ndDeI1963+F1m/uYOA9ufDMdhxFpkRzVR6cmOx6/9hEyp1aWsMolCnqfP23372x0HIPNbCz3YPK3bufzDhm5mq+Kn+Ozluj2ZjMdyvIxKLrtd2eOUzLW74H2SspdAcUl3N41Ry/zOQp/NV3fxKJe7izej4mf57LpOZB6THZH9vqQXSSSMw48UGXO4mGzbIkUlvffRY/qNhb6JR805tUeVm2UcvyvJ/M0sU7MnfBrKfaqFd2WnZCYRH9pQKlteNNnbi71LMpRlQObjC00N0i3/557rl4fPUsvUDc4y27bofuxPfMkz9O8x2S6jWUMiszVDjVE4QcP0Lyx0cymXwh2dzaZFqmXWn6SW2ZK5FzHRIpokWaafkClVLI8aJhWUYCaLRQQy/8ZCD+IV9UGX6+IgjqjHtPocWUY7yDKPY95Cl/44VmSqmklZxk/MUBkccZZJf0TD9OGFPptTRylXeYhvebtMPP0ktUxVN30xkhxrJ4WKpJN+vzdUWaZquBF3q/i4Td8f+76fHsU5Hg+RZf7OQv/NHpNFZLZV7VhKlqSu6Q1VJ7vcYDKHodqo8aPrg0zGyBiaReufkMgJ/Pd7J8Dd9zu21ZJO9iVvl6HcEkkVLClJmjFqyHAeU+bIVIQMtTTj/vb0JXXaSe++o678oGlX7iKKVGHcV83XtpPt4GzJrJGpGRa3M48JmF6P0o3sR+r3OvaVzqfsF7Tr4SI5cDPZfqcaJ39MqjSQyRgZjchQYdtN9y35k+RYmKFtNepVJlOpXLuRvxUzTucIw47V0qogk7Xyt25RsqBmqU9ieuPkSCvPCwPnStMly1SrV0SG2y7ZD0mzDOVgrCAcWjUNWSZzZGo29Zi4n33fux8TGD4uhg+/C1zb0MtMplRpqR4Tk/EnZIpmkYMlgs5VOQcyWatlFJnxPW/+HZOGxRMHH3DVNetCplIzhYwkmcnEC5JZIjLzxihxIHOKZBq8W5L617y3YOKHT0lwFrFLQkarydZf2ctEsygxfLPwQrcOMtkrfxUZPrDBD1hM6LlexHkmcAxtR2aSbP9lMYvAdfk+DIIGyGSwlpnwdlzqDPl+QFRCt9vtuiF76F4LmfIemYhVLTy+sEzAdEILZLJGpspZ5vFRHepAhczCc11PckgUupaQKcnBDxNplqKQMdEsNA/5CiK7DDIZJJPsuhYyEVlwhUxIfSZFRreGi4mvyHAiCmQWzkTD0AGZzDVMXP5+5StY8RYXIhO4HWqYiIzXdVUKKVctLxrfU+vlT0JqmKg31e10ueBZOC7IZI8Mn2HAOxypyQkcjz1wkiEOXce15RK/lXqL9zFx2Rstul3OP0O+vsjiKbCGIJO9honSjEM5Y+j7k8B2OM1QULoJbdtRtUylollOh+aglitybE96SgH3mLqNro2ri2cuy1QNrda4almWbdsXlsupRBJK9+KiZSRkKppuXFybPItlOCrdLJ7iwNKvDWSZrJHhy9HzJcNlhB1dt1y1aTd0LjW9rgmZ3F4i4TmdQG3tG1o6Xz8aZLJGZi80Xau3HDcIg659aeh89fnvm52SXtYMiy+26Doto1yul0Am02QMQ9P0C9MyG3WDgtJM6cf5SY1xbZoXekkr18sayLx3oTFQIMhkLMuADMiADMggQAZkQAZkQAZkQAZkQAZkECCDABmQARmQARmQARmQARmQQYAMyIAMyIAMyIAMyIAMyCBABgEyIAMyby60DBR4NpfRL2T8N5ABmdcXWgYKPHO9b/HG90Ygc1xk7tSf8qY9UyPapH/a6sd4dZ4fLGMZGymnxgfdjHjkkuaSx7zJ81w8YOhdfKuGEG0up7ntcKIfXmg1UCD/tncNkwIy/wmZpufN48hz27PNP57n2emf9p3nL2nKqDWLI38Zy596fhAvaG5+PIgZRZ5fxBMUGVrNiszNO5uT3M8HCgSZY22YHtTaT4fKStfT2Zyn3PCoa015yB7O1eSz+WI5LagX8fyKTDwtKDJplvjgQqcDBZ4GGWpgt9E+LTKbjuO0fyAz4CcrPJasrEq6vTLP+dEDjzHLZAiVyjLrb8+3QmabJT620LuBAk+DTNLWc9yeFpm0d3JIRp5MbrcOmBD7US9aFRMy9nwlZLZZ4mMLnQ4UeCJk8s4uiqdFZt02zatfyTKtQnO+KvJ/SU131FwpMsWb+B8iszec6IcWejtQIGqZ06llVDfrWZjIKxMyUs/sZYkPLfRuoECQOfZa5h9Vnx2SIQVR0kviHpM8zs+eA496VlN5Ed2nWYa1TPeyxH+/rkHmv65l4tvvyeQOtssMZLuMZB5+Xm3Mmaa1jLRj070sATInSuaUFhpkQAZkQAZkQAZkQAZkQAZkECADMiADMiADMiADMiADMgiQARmQARmQARmQARmQARmQARkEyIAMyIAMyIAMyIAMyIAMAmRABmRABmRABmRABmRABmRABgEyIAMyIAMyIAMyIAMyIIMAGZABGZABGZABGZABGZABGZBBgAzIgAzIgMxvLnQyatxDHMeLW5ABmbcXOhk17iEO0uETQAZkXl3oZNQ4HtKHR0oAGZB5Y6HTUeNkFKjBu4bPAJlskklHjRMydyADMm8t9HbUuNPIMqc4HOmxLfR21Dgm8+XT1zKnOBzpsS30dtS40+gxneJwpEe20LtR47BdBmT+/EKDDMiADMiADMiADMiADMiADAJkQAZkQAZkQAZkQAZkQAYBMiADMiADMiADMiADMiADMiCDABmQARmQARmQARmQARmQQYAMyHz0a8tyYPUjyyDL/On4P9e0qCIjnSdSAAAAAElFTkSuQmCC" width="562" height="283" alt="S-Way Natural Gas line-up, tractor 4x2: the AS cab roof has a truck picture, AT and AD have a dash">
+<div class="fg-src">iveco.com · S-Way Natural Gas line-up · tractor column</div>
+<div class="fg-qa">
+<div class="fg-b"><b>Question · Italian</b><div class="fg-qq">«IVECO S-Way Natural Gas: quali tetti cabina sono disponibili sul trattore 4x2?»</div></div>
+<div class="fg-b fg-ok"><b>Expected answer</b>«Solo la cabina AS.»</div>
+<div class="fg-b fg-no"><b>What plain text sees</b>AS · AT – · AD –<div class="fg-n">The trucks are pictures, so the answer is not in the text.</div></div>
+</div>
+</figure>
+<figure class="fg">
+<div class="fg-cap">Task 2.2 · 98 questions in 10 categories</div>
+<div class="fg-bars"><div class="fg-bl"><em>C1</em>Running text</div><div class="fg-bt"><i class="fg-cw" style="width:71%"></i></div><div class="fg-bc">10</div><div class="fg-bl"><em>C2</em>Simple tables</div><div class="fg-bt"><i class="fg-cf" style="width:86%"></i></div><div class="fg-bc">12</div><div class="fg-bl"><em>C3</em>Complex tables</div><div class="fg-bt"><i class="fg-cf" style="width:86%"></i></div><div class="fg-bc">12</div><div class="fg-bl"><em>C4</em>Icons &amp; layout</div><div class="fg-bt"><i class="fg-cf" style="width:43%"></i></div><div class="fg-bc">6</div><div class="fg-bl"><em>C5</em>JavaScript model cards</div><div class="fg-bt"><i class="fg-cf" style="width:100%"></i></div><div class="fg-bc">14</div><div class="fg-bl"><em>C6</em>Range charts</div><div class="fg-bt"><i class="fg-cf" style="width:43%"></i></div><div class="fg-bc">6</div><div class="fg-bl"><em>C7</em>Several knowledge bases</div><div class="fg-bt"><i class="fg-cf" style="width:71%"></i></div><div class="fg-bc">10</div><div class="fg-bl"><em>C8</em>Services text</div><div class="fg-bt"><i class="fg-cw" style="width:71%"></i></div><div class="fg-bc">10</div><div class="fg-bl"><em>C9</em>Counting &amp; comparing</div><div class="fg-bt"><i class="fg-cf" style="width:71%"></i></div><div class="fg-bc">10</div><div class="fg-bl"><em>C10</em>No answer in the sources</div><div class="fg-bt"><i class="fg-cr" style="width:57%"></i></div><div class="fg-bc">8</div></div>
+<div class="fg-k"><span><i class="fg-cw"></i>Plain text works</span><span><i class="fg-cf"></i>Plain text fails</span><span><i class="fg-cr"></i>Must refuse</span></div>
+<div class="fg-n">56 Italian · 42 English · 248 expected facts</div>
+</figure>
+</div>
+<div class="tks">
+
+<div class="tk done">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 2.1</span><span class="tt">Questions from IVECO's public pages</span><span class="pill done">Done</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Questions with expected answers from IVECO's pages.</dd><dt class="k-d">Idea</dt><dd>Ground truth first: you can only improve what you can score.</dd><dt class="k-i">Implementation</dt><dd>98 questions; every expected answer split into facts.</dd><dt class="k-r">Result</dt><dd>56 Italian · 42 English · 248 facts.</dd></dl>
+<div class="ivp" id="ivp-d" data-ivp="D" data-short="Benchmark from your pages">
+<div class="ivp-h"><span class="ivp-tag">IVECO's problem D</span><span class="ivp-t">A benchmark from your public pages</span><span class="ivs ok"><i></i>Done</span></div>
+<blockquote class="ivp-q">“The public page itself contains technical engine information such as displacement, power, torque, maintenance intervals and engine technology, which could be used to define questions and expected answers for the benchmark.”<cite>IVECO e-mail · 2 Dec 2026 · about the FPT F1A page</cite></blockquote>
+<dl class="ivp-d"><dt class="k-y">You raised</dt><dd class="k-y">Questions with expected answers, from the facts on your public pages.</dd><dt class="k-s">How we solved it</dt><dd>98 questions from the IVECO Italy and FPT pages; answers split into facts, written from the pages (not from our output) and checked by a validator.</dd><dt class="k-s">Result</dt><dd>56 Italian · 42 English · 248 facts · 98 / 98 accepted. Pages you named: Daily CNG (4 questions), S-Way Natural Gas (6), F1A (2).</dd><dt>Used in</dt><dd>Scoring every method: Tasks 4.6, 5.6, 6.2, 9.3.</dd></dl>
+</div>
+</div>
+
+<div class="tk done">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 2.2</span><span class="tt">10 categories</span><span class="pill done">Done</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Cover every kind of content.</dd><dt class="k-d">Idea</dt><dd>Test the hard cases on purpose: those IVECO says fail today.</dd><dt class="k-i">Implementation</dt><dd>10 categories: text, tables, icons, cards, charts, several KBs, compare, no answer…</dd></dl>
+</div>
+
+<div class="tk done">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 2.3</span><span class="tt">Expected answers independent of our methods</span><span class="pill done">Done</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>A fair test for every extraction method.</dd><dt class="k-d">Idea</dt><dd>Never grade a method with its own output (independent ground truth).</dd><dt class="k-i">Implementation</dt><dd>Answers written from the pages, not from our extraction output.</dd></dl>
+</div>
+
+<div class="tk done">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 2.4</span><span class="tt">Validator</span><span class="pill done">Done</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Catch mistakes before the questions are used.</dd><dt class="k-d">Idea</dt><dd>Check the test itself before trusting its scores.</dd><dt class="k-i">Implementation</dt><dd>A validator checks every question and answer.</dd><dt class="k-r">Result</dt><dd>98 / 98 accepted.</dd></dl>
+</div>
+
+</div>
+<div class="tbk end"><button class="back" type="button">← Back to the card</button></div>
+</div>
+</article>
+<div class="hand"><div class="rail"><span class="ah"></span></div><div class="ht"><span>hands over</span>98 questions with expected answers, to measure every step</div></div>
+
+<div class="phase"><span class="pd"></span><span class="pt">Offline · prepare the knowledge</span></div>
+
+<!-- STEP 3 · DATA EXTRACTION -->
+<article class="st s-done" id="s3" data-k="etl">
+<div class="rail"><span class="node">3</span></div>
+<div class="stc">
+<div class="vis">
+<div class="cap">Architecture · ETL</div>
+<div class="dg">
+<div class="stack"><span class="glab">Sources</span><div class="n">IVECO Italy</div><div class="n">FPT Industrial</div><div class="n">Uploads</div></div>
+<span class="ar">→</span>
+<div class="n hot"><b>Extract</b>crawl &amp; upload<span class="mini">→ Bronze</span></div>
+<span class="ar">→</span>
+<div class="n"><b>Transform</b><ol class="tl"><li>detect</li><li>normalize</li><li>parse</li><li>clean</li><li>tables</li></ol></div>
+<span class="ar">→</span>
+<div class="n silver"><b>Silver</b>clean text &amp; tables</div>
+</div>
+</div>
+<div class="txt">
+<div class="need-k">Project Description · Goal 3</div>
+<h3>Data extraction</h3>
+<div class="pw">
+<div class="p"><b>Problem today</b>Documents come in many formats: PowerPoint, Excel, PDF, tables, images.</div>
+<div class="w"><b>IVECO wants</b>One reusable process that extracts and structures the information from all of them.</div>
+</div>
+<div class="foot"><span class="pill done">Done · 9 / 9 done</span><button class="go" type="button" aria-expanded="false" aria-controls="p-etl">See every format <i>→</i></button></div>
+</div>
+</div>
+<div class="tpanel" id="p-etl" data-k="etl" hidden>
+<div class="tbk"><button class="back" type="button">← Back</button><span class="tcap">Step 3 of 10 · Data extraction · by format</span></div>
+<div class="tph">
+<div>
+<div class="need-k">Project Description · Goal 3 &nbsp;·&nbsp; E-mail · Process 3</div>
+<h3>Data extraction <span class="pill done">Done</span></h3>
+<p>From raw files in the <span class="kw">Data Lake</span> (Bronze) to Silver: clean text, tables and records. For each format: the data that came out easily, the data that was hard to get out, and how we fixed it.</p>
+</div>
+<div class="pbox">
+<div class="pbar"><span class="g" style="width:100.0%"></span><span class="y" style="width:0.0%"></span></div>
+<div class="pnum"><b>9</b> of 9 done</div>
+<div class="where">Code: <code>etl/</code> (same paths on the VM and in <code>iveco-ai-runtime/</code>)</div>
+</div>
+</div>
+<div class="fgw">
+<figure class="fg fg-wide">
+<div class="fg-cap">Step 3 · where the data goes</div>
+<div class="fg-tiers">
+<div class="fg-tier fg-brz"><h5>Bronze</h5><p>Raw files, never changed</p><span class="fg-tk fg-sd">Crawl + uploads</span><div class="fg-nums">118 docs: 66 web pages (99 files · 27.3 MB) + 52 uploads</div></div>
+<span class="fg-a">→</span>
+<div class="fg-tier fg-slv"><h5>Silver</h5><p>Clean text and tables</p><span class="fg-tk fg-sd">Detect</span><span class="fg-tk fg-sd">Normalize</span><span class="fg-tk fg-sd">Parse</span><span class="fg-tk fg-sd">Clean</span><span class="fg-tk fg-sd">Tables</span><span class="fg-tk fg-sd">Silver</span><div class="fg-nums">124 files normalized · 2 in <span class="kw">Quarantine</span> · 118 docs → 5,615 elements · 889 records</div></div>
+<span class="fg-a">→</span>
+<div class="fg-tier fg-gld"><h5>Gold</h5><p>Knowledge bases, ready to search</p><span class="fg-tk">Step 4 · Indexing</span><div class="fg-nums"><span class="fg-v">—</span> chunks</div></div>
+</div>
+<div class="fg-k"><span><i class="fg-dd"></i>Done</span><span><i class="fg-dp"></i>In progress</span><span><i class="fg-dt"></i>Not started</span></div>
+</figure>
+<figure class="fg fg-wide">
+<div class="fg-cap">Web pages · noise removed · before → after</div>
+<div class="fg-pages">
+<div><div class="fg-pl">Before · raw page</div><div class="fg-pg"><span class="fg-x">menu</span><span class="fg-x">cookie banner</span><span class="fg-h"></span><span class="fg-ln"></span><span class="fg-ln fg-sh"></span><span class="fg-tb"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="fg-x">related links</span><span class="fg-x">footer · scripts</span></div></div>
+<span class="fg-a">→</span>
+<div><div class="fg-pl">After · clean text</div><div class="fg-pg fg-kept"><span class="fg-h"></span><span class="fg-ln"></span><span class="fg-ln fg-sh"></span><span class="fg-tb"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+</div>
+<div class="fg-k"><span><i class="fg-cf"></i>Noise: removed</span><span><i class="fg-cw"></i>Meaning: kept</span><span>Text kept: <span class="fg-v">39%</span> of the web-page text (180,678 of 461,909 characters)</span></div>
+</figure>
+</div>
+<div class="tks">
+
+<div class="tk done">
+<div class="tkh"><span class="tdot"></span><span class="tn">3.1</span><span class="tt">All formats</span><span class="pill done">Done</span></div>
+<dl class="tkd"><dt class="k-t">Files</dt><dd><span class="kw">Data Ingestion</span>: 118 documents, kept unchanged in Bronze (<span class="kw">Immutable Raw Data</span>): 66 from the IVECO Italy and FPT sites (65 pages, 1 PDF brochure) and 52 sample files of other formats · 126 files with the 8 files inside archives and e-mails.</dd><dt class="k-i">Extracted easily</dt><dd><ul class="ivp-why" style="margin:2px 0 0"><li><b>File type</b>: read from the bytes, not from the name (magic bytes) → 16 families, 0 unknown.</li><li><b>One standard format per family</b>, with free tools (LibreOffice, PyMuPDF, Pillow, ffmpeg): e.g. <code>.doc</code> → <code>.docx</code>, any image → PNG, any audio → WAV, any text → UTF-8.</li><li><b>One parser for all</b>: Docling reads text, tables and pictures with its AI models; our own readers only where Docling cannot read (3.9).</li></ul></dd><dt class="k-n">Problems → fixes</dt><dd><ul class="ivp-why" style="margin:2px 0 0"><li><b>Broken or locked files</b> (a locked PDF and a broken Word file, made as tests) → <span class="kw">Quarantine</span> with the reason; all other files are still extracted (<span class="kw">Fault Tolerance</span>).</li><li><b>31 sample files gave no data</b> (audio, video, OpenDocument, DXF, SVG, zip…): a second, older list of file types rejected them → one list of file types for every step (rule in our code) → uploads: 88 → 252 records.</li></ul></dd><dt class="k-r">Data out</dt><dd>118 documents → 5,615 elements: 1,282 titles, 3,326 texts, 118 tables, 889 records (577 table rows, 199 data cards, 88 chart points, 25 data objects). Benchmark facts (248): 76% in records, 98% found anywhere (before: 65% and 78%); facts shown in pictures: 88% in records.</dd></dl>
+<div class="ivp" id="ivp-c" data-ivp="C" data-short="Many formats">
+<div class="ivp-h"><span class="ivp-tag">IVECO's problem C</span><span class="ivp-t">Knowledge bases in many formats</span><span class="ivs part"><i></i>Solved for files</span></div>
+<blockquote class="ivp-q">“Our knowledge bases are heterogeneous and can contain: PDF, PowerPoint and Excel documents; SharePoint pages and documents; SQL or other structured data; plain text; complex or non-standard tables; images, diagrams and technical illustrations; in less frequent cases, scanned documents.”<cite>IVECO e-mail · 2 Dec 2026</cite></blockquote>
+<dl class="ivp-d"><dt class="k-y">You raised</dt><dd class="k-y">One process for every kind of file in your knowledge bases.</dd><dt class="k-s">How we solved it</dt><dd>The same steps for every file:<ul class="ivp-why"><li><b>Detect</b>: the real file type, from the bytes.</li><li><b>Normalize</b>: 16 families → one standard format each, with free tools.</li><li>PDF pages with no text: marked for OCR.</li><li>Broken or locked files: <span class="kw">Quarantine</span>; the run continues.</li><li><b>Parse</b>: Docling for every format; OCR for scans; a vision model for charts; Whisper for audio.</li><li><b>Tables</b> and <b>Silver</b>: one record format for every file.</li></ul></dd><dt class="k-s">Result</dt><dd>126 files · 124 ok · 2 in <span class="kw">Quarantine</span> (a locked PDF and a broken Word file, made as tests) · Silver: 118 documents → 5,615 elements, 889 records.</dd><dt>Your list</dt><dd><ul class="ivp-l"><li class="ok">PDF, PowerPoint, Excel</li><li class="ok">Plain text and structured data (JSON, XML, CSV)</li><li class="ok">Images, diagrams and drawings</li><li class="ok">Scanned pages: OCR in Italian + English (3.3 PDF, 3.7 Images)</li><li class="ok">Complex tables: web pages (problem A, 3.2) and PDF (3.3)</li><li class="no">SharePoint and SQL: not yet (a connector is needed; their file formats are already read)</li></ul></dd><dt class="k-n">Still open</dt><dd>Connectors for SharePoint and SQL; their pages, files and rows then go through the same steps.</dd></dl>
+</div>
+</div>
+
+<div class="tk done">
+<div class="tkh"><span class="tdot"></span><span class="tn">3.2</span><span class="tt">Web pages (HTML)</span><span class="pill done">Done</span></div>
+<dl class="tkd"><dt class="k-t">Files</dt><dd>65 pages: 36 from IVECO Italy (vehicles, services), 29 from FPT (engines).</dd><dt class="k-i">Extracted easily</dt><dd><ul class="ivp-why" style="margin:2px 0 0"><li><b>Text, headings, lists</b>: Docling reads the HTML tags; <code>header</code>, <code>footer</code> and <code>nav</code> (menus) are left out by their tags.</li><li><b>Simple tables</b>: Docling reads rows, columns and header cells (<code>&lt;th&gt;</code>).</li></ul></dd><dt class="k-n">Problems → fixes</dt><dd><ul class="ivp-why" style="margin:2px 0 0"><li><b>Tables</b> (IVECO's problem A) – as plain text a value loses its headers (<code>500</code> is the XC13 power in CV) → one record per row, every value with its headers (<span class="kw">Table Normalization</span>); header flags from the HTML tags; rules only when flags are missing.</li><li><b>Tables</b> – S-eWay page: <code>3 x 201 kWh</code> fell out of the table (empty rows under a <span class="kw">Rowspan</span>) → every table is made regular first, with the table rules of the HTML standard (<span class="kw">Colspan</span> / Rowspan); a key-value table (<code>Batterie | 3 x 201 kWh</code>) becomes one record (rule in our code): 1 record with all 7 values.</li><li><b>Tables drawn with <code>&lt;div&gt;</code>s</b> (IVECO range grids) – no <code>&lt;table&gt;</code> tag, so they were lost → CSS selectors per site in the settings; the web standard (ARIA roles) for any other site (rule in our code): 7 pages, 64 records.</li><li><b>Engine data</b> (FPT, IVECO's problem B) – the numbers are not in the page text, only in a JSON block in the page code (<span class="kw">Embedded Structured Data</span>) → read before cleaning, one record per engine version (rule in our code): 29 pages, 199 data cards.</li><li><b>Site template</b> – menus, cookie banners and footers on every page → <span class="kw">Boilerplate Removal</span>: a text block on half of a site's pages or more (and on 3 at least) is template, learned per site (rule in our code); headings and tables are never removed. FPT: 28 template blocks · IVECO: 287 · 39% of the text kept.</li><li><b>Page text</b> – the clean page text was not saved (page text: 23% of the benchmark facts found) → saved now: 91%.</li><li><b>Text in table cells</b> – saved twice, in the table and again as text (a footnote 9 times) → kept once, in the table (rule in our code): 645 duplicates removed.</li></ul></dd><dt class="k-r">Data out</dt><dd>65 pages → 4,387 elements: 1,087 titles, 2,740 texts, 44 tables, 516 records (317 table rows, 199 data cards). Benchmark facts in records: tables 100%, page JSON 98%, div tables 93%.</dd><dt class="k-n">If needed</dt><dd><ul class="ivp-why" style="margin:2px 0 0"><li><b>Header pictures</b> (S-Way variants) – the header is a picture with no text → values kept, variant names missing; if needed: a vision model reads the header pictures.</li><li><b>Site template</b> – a block on only 2 pages of a site stays (limit: 3 pages) → if needed: a lower limit for small sites.</li></ul></dd></dl>
+<div class="ivp" id="ivp-a" data-ivp="A" data-short="Line-up tables">
+<div class="ivp-h"><span class="ivp-tag">IVECO's problem A</span><span class="ivp-t">Line-up tables cannot be indexed</span><span class="ivs ok"><i></i>Solved in extraction</span></div>
+<blockquote class="ivp-q">“These sections contain tables combining vehicle configurations and technical specifications, such as cab, engine/transmission, fuel type, range, suspension, wheelbase, power and torque. With the current approach, tables of this type cannot be indexed correctly.”<cite>IVECO e-mail · 2 Dec 2026 · examples: IVECO Daily CNG, IVECO S-Way Natural Gas Tractor</cite></blockquote>
+<dl class="ivp-d"><dt class="k-y">You raised</dt><dd class="k-y">The Line-up tables of the IVECO Italy vehicle pages.</dd><dt>Why it fails</dt><dd>As plain text, a table loses its structure: “500” no longer says it is the XC13 engine's power in CV.</dd><dt class="k-s">How we solved it</dt><dd><span class="kw">Table Normalization</span>: merged cells filled in, headers found, every row saved as one record with its headers. Irregular tables are made regular first (HTML standard); a key-value table is one record.</dd><dt class="k-s">Before → after</dt><dd>S-Way Natural Gas Tractor, engine table (before: values without headers):<div class="ivp-ba"><div><span>Before</span><code>XC13 · 12,9 · eWG · 500 · 368 · 1.600 - 1.700 · 2.200 · 1.000 - 1.500</code></div><div class="af"><span>After</span><code>Motore: XC13 | Cilindrata (litri): 12,9 | Turbo: eWG | Potenza CV: 500 | Potenza kW: 368 | Potenza giri/min: 1.600 - 1.700 | Coppia Nm: 2.200 | Coppia giri/min: 1.000 - 1.500</code></div></div></dd><dt class="k-s">Result</dt><dd>Daily CNG: 16 records · S-Way Natural Gas Tractor: 12 · S-eWay Tractor: 1 record with all 7 values · benchmark facts from HTML tables: 100% in records (52 facts).</dd><dt class="k-n">Still open</dt><dd>One chunk per row (Task 4.1), number questions to SQL (Task 4.4), proof by the benchmark questions (Task 5.6).</dd></dl>
+</div>
+<div class="ivp" id="ivp-b" data-ivp="B" data-short="FPT datasheets">
+<div class="ivp-h"><span class="ivp-tag">IVECO's problem B</span><span class="ivp-t">FPT datasheets: data not available to retrieval</span><span class="ivs ok"><i></i>Solved in extraction</span></div>
+<blockquote class="ivp-q">“Engine pages may include datasheets containing technical tables, charts and other visual information. With the current indexing approach, information contained inside these elements is not reliably available to the retrieval process.”<cite>IVECO e-mail · 2 Dec 2026 · example: FPT F1A engine page</cite></blockquote>
+<dl class="ivp-d"><dt class="k-y">You raised</dt><dd class="k-y">The FPT engine pages; your example: F1A.</dd><dt>Where we met it</dt><dd>The F1A page gave 0 table records (it has no HTML table).</dd><dt>Why it fails</dt><dd><ul class="ivp-why"><li>The F1A numbers (power, torque, displacement) are not in the page text.</li><li>They sit in a JSON block in the page code (<span class="kw">Embedded Structured Data</span>).</li><li>JavaScript turns this JSON into the engine cards you see.</li><li>Usual indexing drops the code, so these numbers never reach the index (our first Clean step too).</li></ul></dd><dt class="k-s">How we solved it</dt><dd>We read the JSON before cleaning: one block per engine version (<code>engines[0]</code>, <code>engines[1]</code>, <code>engines[2]</code>), each with <code>label</code> / <code>value</code> pairs. A loop (<code>for engine in engines</code>) writes each block on one line, every value with its label: one row per engine, so numbers never mix.<div class="ivp-tw"><table class="ivp-tb"><thead><tr><th>Model</th><th>Power kW / HP @ rpm</th><th>Torque Nm / lb-ft @ rpm</th><th>Displacement l</th><th>Certification</th></tr></thead><tbody><tr><td>F1A</td><td>85 / 116 @ 3500</td><td>340 / 251 @ 1500</td><td>2.3</td><td>Euro 6d final</td></tr><tr><td>F1A</td><td>100 / 136 @ 3500</td><td>370 / 273 @ 1400</td><td>2.3</td><td>Euro 6d final - Euro VI E</td></tr><tr><td>F1A</td><td>115 / 156 @ 3500</td><td>400 / 295 @ 1600</td><td>2.3</td><td>Euro 6d final - Euro VI E</td></tr></tbody></table></div></dd><dt class="k-s">Before → after</dt><dd>FPT F1A page:<div class="ivp-ba"><div><span>Before</span><code>0 records: the numbers were not in the page text</code></div><div class="af"><span>After</span><code>Model: F1A | 85 kW 116 HP | Displacement [liters]: 2.3 | Max Power [kW] [HP] @ rpm: 85 116 @ 3500 | Max Torque [Nm] [lb-ft] @ rpm: 340 251 @ 1500 | …</code></div></div></dd><dt class="k-s">Result</dt><dd>F1A: 3 records (85, 100 and 115 kW) · all FPT pages: 29 pages → 67 engine versions.</dd><dt class="k-s">Charts and tables in FPT PDFs</dt><dd>On-Road brochure (39 pages): charts read by the vision model <b>with AI</b> (pages 7 and 8: the engine portfolio; pages 26 and 29: drawings); tables rebuilt by the LLM <b>with AI</b> and checked (7 of 9 pages). Chart facts: 95% found in records (before: 0%).</dd><dt class="k-n">Still open</dt><dd>Proof: the benchmark's F1A questions (Task 5.6).</dd><dt class="k-n">For PDFs: Docling</dt><dd>Its AI models see each page as an image (<span class="kw">Object Detection</span>: a box around each text block, table and picture) for <span class="kw">Document Layout Analysis</span> and <span class="kw">Table Structure Recognition</span>.<ul class="ivp-why"><li><b>Text:</b> read in full.</li><li><b>Tables:</b> rows and columns kept (its main strength).</li><li><b>Scans, text in pictures:</b> built-in OCR; set it to Italian too.</li><li><b>Photos, charts, drawings:</b> its classifier tells them apart <b>with AI</b>; charts and drawings go to a vision model (3.3); photos, logos and QR codes are skipped.</li></ul></dd></dl>
+</div>
+</div>
+
+<div class="tk done">
+<div class="tkh"><span class="tdot"></span><span class="tn">3.3</span><span class="tt">PDF</span><span class="pill done">Done</span></div>
+<dl class="tkd"><dt class="k-t">Files</dt><dd>The FPT On-Road brochure (39 pages: text, 15 tables, 21 pictures) and a scanned page (sample).</dd><dt class="k-i">Extracted easily</dt><dd><ul class="ivp-why" style="margin:2px 0 0"><li><b>Text, titles, lists</b>: Docling reads the text layer; its layout model (<span class="kw">Document Layout Analysis</span>, <b>with AI</b>) finds titles, text, lists and captions in reading order → PDF text: 100% of the benchmark facts found.</li><li><b>Page headers, footers, page numbers</b>: found by the layout model (<b>with AI</b>) and left out.</li><li><b>Photos, logos, icons</b>: found by Docling's picture classifier (<b>with AI</b>) and skipped: no data in them.</li></ul></dd><dt class="k-n">Problems → fixes</dt><dd><ul class="ivp-why" style="margin:2px 0 0"><li><b>Tables</b> – a table split in two on one page (pages 11, 16, 19, 23) → joined by the LLM (<b>with AI</b>); fallback: parts with the same rows are glued (rule in our code).</li><li><b>Tables</b> – headers left inside the rows (columns <code>0, 1, 2</code>) → header flags from TableFormer (<span class="kw">Table Structure Recognition</span>, <b>with AI</b>); fallback: the top rows without numbers (rule in our code).</li><li><b>Tables</b> – 2-row headers (<code>Power</code> + <code>kW</code>) → one name, <code>Power kW</code> (rule in our code; the LLM does the same).</li><li><b>Tables</b> – the same header twice from a merged cell (<code>Fuel Engine</code> ×2) → <code>Fuel</code>, <code>Engine</code> (rule in our code).</li><li><b>Tables</b> – the index (page 3) read as a table → dropped <b>with AI</b>: the layout model labels it <code>document_index</code>.</li><li><b>Tables</b> – page title and page number inside the headers (<code>FPT Turbocharging</code>, <code>Datasheet kW</code>) → removed <b>with AI</b>: the layout model labels them <code>page_header</code>.</li><li><b>Tables</b> – page 23: header and value in one cell, <code>kW</code> for <code>Power kW</code> → rebuilt by the LLM (<b>with AI</b>): <code>Power kW: 294 | Turbocharging: eVGT</code>.</li><li><b>Tables</b> – page 11: the natural-gas row had no exhaust, size and weight → the LLM joins the two parts (<b>with AI</b>): <code>WG | MPI | 745 x 695 x 750 | 245 | Euro VI E2 | 3 WAY CA- TALYST + CPF</code>.</li><li><b>Tables</b> – page 16: the model's safety filter gave an empty answer (<code>content_filter</code>) → a second model (rule in our code).</li><li><b>Tables</b> – the LLM may invent or drop values → grounding check (rule in our code): every value is in a source cell, every source number is kept, every column name comes from the cells; if the check fails, the rules version is used. 7 of 9 pages passed.</li><li><b>Charts</b> – saved only as <code>&lt;!-- image --&gt;</code> → the picture classifier marks charts and drawings; a vision model (Gemini Flash-Lite) reads them as columns and rows (<b>with AI</b>). F1A chart: 156 HP / 115 kW, 136 / 100, 116 / 85.</li><li><b>Charts</b> – a chart the classifier could not name (page 7: line chart 0.39, box plot 0.30, scatter 0.15) was skipped → its scores for all data classes are added up: 0.92 (<b>with AI</b>).</li><li><b>Charts</b> – the vision model may invent numbers → grounding check (rule in our code): every number it copied must be seen by OCR in the picture.</li><li><b>Scanned pages</b> – no text layer → every page is checked for text; a page without text is read by OCR in Italian + English (Docling + Tesseract, <b>with AI</b>): the Italian table of the scan sample is read exactly.</li></ul></dd><dt class="k-r">Data out</dt><dd>Brochure: 39 pages → 596 elements: 111 titles, 353 texts, 11 tables (15 before joining), 121 records (108 table rows, 13 chart points) · scan: 1 table, 7 records. Benchmark facts in records: tables 95% (before: 81% found anywhere), charts 95% (before: 0%).</dd><dt class="k-n">If needed</dt><dd><ul class="ivp-why" style="margin:2px 0 0"><li><b>Tables</b> – pages 27 and 32: the LLM answer lost numbers → the rules version is used; if needed: a stronger model for these pages.</li></ul></dd></dl>
+</div>
+
+<div class="tk done">
+<div class="tkh"><span class="tdot"></span><span class="tn">3.4</span><span class="tt">Word</span><span class="pill done">Done</span></div>
+<dl class="tkd"><dt class="k-t">Files</dt><dd>5 samples: <code>.docx</code> ×2, <code>.doc</code>, <code>.odt</code>, <code>.rtf</code> · 2 more <code>.docx</code> inside archives.</dd><dt class="k-i">Extracted easily</dt><dd><ul class="ivp-why" style="margin:2px 0 0"><li><b>Text, titles, lists, tables</b>: old formats → <code>.docx</code> (LibreOffice); Docling reads everything; table headers come from the file's own tags.</li></ul></dd><dt class="k-n">Problems → fixes</dt><dd>None in the samples.</dd><dt class="k-r">Data out</dt><dd>5 documents → 60 elements: 20 titles, 15 texts, 5 tables, 20 records.</dd></dl>
+</div>
+
+<div class="tk done">
+<div class="tkh"><span class="tdot"></span><span class="tn">3.5</span><span class="tt">PowerPoint</span><span class="pill done">Done</span></div>
+<dl class="tkd"><dt class="k-t">Files</dt><dd>4 samples: <code>.pptx</code> ×2, <code>.ppt</code>, <code>.odp</code>.</dd><dt class="k-i">Extracted easily</dt><dd><ul class="ivp-why" style="margin:2px 0 0"><li><b>Slide text and tables</b>: old formats → <code>.pptx</code> (LibreOffice); Docling reads the titles, text and tables of every slide.</li></ul></dd><dt class="k-n">Problems → fixes</dt><dd><ul class="ivp-why" style="margin:2px 0 0"><li><b>Charts</b> – a PowerPoint chart has no picture, only data inside the file → Docling reads the chart's own data; no model is needed (rule in our code): 4 charts, exact values.</li></ul></dd><dt class="k-r">Data out</dt><dd>4 documents → 84 elements: 16 titles, 36 texts, 8 tables, 24 records (12 table rows, 12 chart points).</dd></dl>
+</div>
+
+<div class="tk done">
+<div class="tkh"><span class="tdot"></span><span class="tn">3.6</span><span class="tt">Excel and CSV</span><span class="pill done">Done</span></div>
+<dl class="tkd"><dt class="k-t">Files</dt><dd>Excel: <code>.xlsx</code> ×2, <code>.xls</code>, <code>.ods</code> · CSV / TSV: 2 files (+ 2 inside an e-mail and a 7z archive).</dd><dt class="k-i">Extracted easily</dt><dd><ul class="ivp-why" style="margin:2px 0 0"><li><b>Sheets</b>: old formats → <code>.xlsx</code> (LibreOffice); Docling reads every sheet as a table; one record per row, with the header row.</li><li><b>CSV</b>: UTF-8 with <code>,</code> as separator; read as one table.</li></ul></dd><dt class="k-n">Problems → fixes</dt><dd>None in the samples.</dd><dt class="k-r">Data out</dt><dd>Excel: 4 documents → 20 tables, 56 records · CSV: 2 documents → 2 tables, 8 records.</dd></dl>
+</div>
+
+<div class="tk done">
+<div class="tkh"><span class="tdot"></span><span class="tn">3.7</span><span class="tt">Images</span><span class="pill done">Done</span></div>
+<dl class="tkd"><dt class="k-t">Files</dt><dd>10 samples: PNG ×3, JPEG ×2, TIFF, WebP, BMP, GIF, HEIC (+ 1 PNG inside a zip).</dd><dt class="k-i">Extracted easily</dt><dd><ul class="ivp-why" style="margin:2px 0 0"><li><b>Every image</b> → PNG, turned upright (phone photos), one page per frame (TIFF, GIF).</li><li><b>Text</b>: OCR in Italian + English (Docling + Tesseract, <b>with AI</b>).</li></ul></dd><dt class="k-n">Problems → fixes</dt><dd><ul class="ivp-why" style="margin:2px 0 0"><li><b>Charts</b> – a chart in an image is only pixels → the picture classifier finds it; the vision model reads it as columns and rows (<b>with AI</b>), then the grounding check (as for PDF).</li><li><b>Tables</b> – a table in a picture is only pixels → OCR + TableFormer find the cells; the LLM rebuilds the table (<b>with AI</b>), then the grounding check.</li></ul></dd><dt class="k-r">Data out</dt><dd>10 documents → 110 elements: 9 titles, 60 texts, 7 tables, 34 records (27 chart points, 7 table rows).</dd></dl>
+</div>
+
+<div class="tk done">
+<div class="tkh"><span class="tdot"></span><span class="tn">3.8</span><span class="tt">Audio and video</span><span class="pill done">Done</span></div>
+<dl class="tkd"><dt class="k-t">Files</dt><dd>Audio: MP3, WAV, M4A, OGG, FLAC · video: MP4, MOV, MKV, AVI, WebM.</dd><dt class="k-i">Extracted easily</dt><dd><ul class="ivp-why" style="margin:2px 0 0"><li><b>Speech</b>: audio → WAV (mono); Whisper small, through Docling, writes the text (<b>with AI</b>): 32 s of Italian → text.</li><li><b>Video</b>: its sound is read the same way; one frame each time the picture changes; the frames are read like images (3.7).</li></ul></dd><dt class="k-n">Problems → fixes</dt><dd><ul class="ivp-why" style="margin:2px 0 0"><li><b>Tables in video frames</b> – the LLM invented a column name (<code>GVW kg</code>; really <code>rpm</code>) → the grounding check rejected it; the rules version is used (5 frames).</li></ul></dd><dt class="k-r">Data out</dt><dd>Audio: 5 files → 21 texts · video: 5 files → 132 elements: 20 titles, 60 texts, 10 tables, 42 records (27 chart points, 15 table rows).</dd><dt class="k-n">If needed</dt><dd><ul class="ivp-why" style="margin:2px 0 0"><li><b>Names in speech</b> – Whisper small gets some names wrong (<code>Dailicon</code> for Daily) → if needed: a bigger Whisper model or a word list of IVECO names.</li><li><b>Tables in video frames</b> – OCR lost the header row of one frame → values kept, column names missing; if needed: the vision model reads such frames.</li></ul></dd></dl>
+</div>
+
+<div class="tk done">
+<div class="tkh"><span class="tdot"></span><span class="tn">3.9</span><span class="tt">Other formats</span><span class="pill done">Done</span></div>
+<dl class="tkd"><dt class="k-t">Files</dt><dd>Text: Markdown and text (3) · data: JSON, XML, YAML (3) · drawings: DXF, SVG · 1 e-mail (<code>.eml</code>), 1 web archive (MHT), 1 HTML file · archives: zip, 7z, tar.gz.</dd><dt class="k-i">Extracted easily</dt><dd><ul class="ivp-why" style="margin:2px 0 0"><li><b>Markdown and text</b>: UTF-8; Docling reads titles, text and tables.</li><li><b>E-mail</b>: the body as text; every attachment is extracted like any other file.</li><li><b>Web archive</b> (MHT): the page as HTML + its files; then like a web page.</li><li><b>Archives</b> (zip, 7z, tar.gz): every file inside is extracted like any other file.</li><li><b>XML and YAML</b> → JSON.</li></ul></dd><dt class="k-n">Problems → fixes</dt><dd><ul class="ivp-why" style="margin:2px 0 0"><li><b>JSON</b> – Docling cannot read it → our own reader (rule in our code): one record per data object: 25 data objects.</li><li><b>DXF and SVG drawings</b> – Docling cannot read them → our own readers take their texts and labels (rule in our code): DXF 3 texts, SVG 8 labels; a picture of the drawing goes to the vision model (<b>with AI</b>): the SVG chart gave 6 chart points.</li></ul></dd><dt class="k-r">Data out</dt><dd>Text: 12 elements · JSON, XML, YAML: 17 data objects · e-mail: 14 elements · web archive and HTML file: 7 each · archives: 53 elements (26 records) · DXF: 5 · SVG: 16.</dd><dt class="k-n">If needed</dt><dd><ul class="ivp-why" style="margin:2px 0 0"><li><b>More formats</b> – <code>.msg</code> (Outlook e-mail), <code>.dwg</code> (CAD), <code>.rar</code>, <code>.vsdx</code> (Visio) are not in the samples → if IVECO uses them: free tools exist.</li></ul></dd></dl>
+</div>
+
+</div>
+<div class="tbk end"><button class="back" type="button">← Back to the card</button></div>
+</div>
+</article>
+<div class="hand"><div class="rail"><span class="ah"></span></div><div class="ht"><span>hands over</span>clean text and tables (Silver)</div></div>
+
+<!-- STEP 4 · INDEXING -->
+<article class="st s-todo" id="s4" data-k="idx">
+<div class="rail"><span class="node">4</span></div>
+<div class="stc">
+<div class="vis">
+<div class="cap">Architecture · Indexing</div>
+<div class="dg">
+<div class="n silver"><b>Silver</b>text &amp; tables</div>
+<span class="ar">→</span>
+<div class="n hot"><b>Index</b><ol class="tl"><li>chunk</li><li>embed</li><li>index</li></ol></div>
+<span class="ar">→</span>
+<div class="stack"><span class="glab">Gold · knowledge bases</span><div class="n gold">vehicles</div><div class="n gold">engines</div><div class="n gold">services</div></div>
+</div>
+<div class="cmp"><span class="c">method A</span><span class="vs">vs</span><span class="c">method B</span><span class="ar">→</span><span>quality · latency · cost</span></div>
+</div>
+<div class="txt">
+<div class="need-k">E-mail · Process 3</div>
+<h3>Document ingestion &amp; indexing</h3>
+<div class="pw">
+<div class="p"><b>Problem today</b>Normal web text is indexed well, but complex tables, charts and images are not.</div>
+<div class="w"><b>IVECO wants</b>Run the same source through different extraction and indexing methods, and compare quality, latency and cost.</div>
+</div>
+<div class="foot"><span class="pill todo">Not started · 0 / 7 done</span><button class="go" type="button" aria-expanded="false" aria-controls="p-idx">See the <b>7</b> tasks <i>→</i></button></div>
+</div>
+</div>
+<div class="tpanel" id="p-idx" data-k="idx" hidden>
+<div class="tbk"><button class="back" type="button">← Back</button><span class="tcap">Step 4 of 10 · Indexing · all tasks</span></div>
+<div class="tph">
+<div>
+<div class="need-k">E-mail · Process 3</div>
+<h3>Indexing <span class="pill todo">Not started</span></h3>
+<p>From Silver to Gold: searchable knowledge bases, and a comparison of extraction × index methods.</p>
+</div>
+<div class="pbox">
+<div class="pbar"><span class="g" style="width:0.0%"></span><span class="y" style="width:0.0%"></span></div>
+<div class="pnum"><b>0</b> of 7 done</div>
+<div class="where">Builds on: Silver (step 3) · Benchmark (step 2)</div>
+</div>
+</div>
+<div class="fgw">
+<figure class="fg">
+<div class="fg-cap">Task 4.1 · one page, three ways to cut it</div>
+<div class="fg-ch"><div><div class="fg-pg"><span class="fg-h"></span><span class="fg-ln"></span><span class="fg-ln"></span><span class="fg-cut"></span><span class="fg-ln fg-sh"></span><span class="fg-tb"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="fg-cut fg-bad"></span><span class="fg-tb"><i></i><i></i><i></i></span><span class="fg-h"></span><span class="fg-cut"></span><span class="fg-ln"></span><span class="fg-ln fg-sh"></span></div><div class="fg-cl">Fixed size<span>can cut a table in two</span></div></div><div><div class="fg-pg"><span class="fg-h"></span><span class="fg-ln"></span><span class="fg-ln"></span><span class="fg-ln fg-sh"></span><span class="fg-tb"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="fg-cut"></span><span class="fg-h"></span><span class="fg-ln"></span><span class="fg-ln fg-sh"></span></div><div class="fg-cl">By headings<span>one section, one piece</span></div></div><div><div class="fg-pg"><span class="fg-h"></span><span class="fg-ln"></span><span class="fg-ln fg-sh"></span><span class="fg-cut"></span><span class="fg-tb"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="fg-cut"></span><span class="fg-h"></span><span class="fg-ln"></span><span class="fg-ln fg-sh"></span></div><div class="fg-cl">Table-aware<span>each table stays whole</span></div></div></div>
+<div class="fg-k"><span><i class="fg-cc"></i>Cut</span><span><i class="fg-cf"></i>Cut through a table</span><span>Best method: <span class="fg-v">—</span> <span class="fg-w">after Task 4.7</span></span></div>
+</figure>
+<figure class="fg">
+<div class="fg-cap">Task 4.7 · same source, different methods <span class="fg-w">after Task 4.7</span></div>
+<table class="fg-t"><thead><tr><th>Method</th><th>Quality</th><th>Time</th><th>Cost</th></tr></thead>
+<tbody><tr><th>Method A</th><td>—</td><td>—</td><td>—</td></tr><tr><th>Method B</th><td>—</td><td>—</td><td>—</td></tr><tr><th>Method C</th><td>—</td><td>—</td><td>—</td></tr></tbody></table>
+<div class="fg-k"><span>Best for IVECO: <span class="fg-v">—</span></span></div>
+</figure>
+</div>
+<div class="tks">
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 4.1</span><span class="tt">Chunking methods</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Split documents into searchable pieces.</dd><dt class="k-d">Idea</dt><dd>Compare chunking methods instead of guessing.</dd><dt class="k-p">Plan</dt><dd>3 methods: fixed size, by heading, one record per table row.</dd></dl>
+<a class="ivp-ln" href="#ivp-a"><b>IVECO's problem A</b> continues here: each table row becomes its own chunk.</a>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 4.2</span><span class="tt">Multilingual embeddings</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Turn each piece into a vector.</dd><dt class="k-d">Idea</dt><dd>Choose the embedding model by its scores on our questions.</dd><dt class="k-p">Plan</dt><dd>Compare multilingual models; Italian first.</dd></dl>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 4.3</span><span class="tt">Knowledge bases in Qdrant</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Store the vectors in Qdrant, our <span class="kw">Vector Database</span>: one collection per knowledge base.</dd><dt class="k-d">Idea</dt><dd>Search by meaning and by keywords together (hybrid search).</dd><dt class="k-p">Plan</dt><dd>Dense + BM25, with filters by knowledge base.</dd></dl>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 4.4</span><span class="tt">SQL for table records</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Answer number questions (max, min, compare).</dd><dt class="k-d">Idea</dt><dd>Numbers need exact answers: SQL, not similarity.</dd><dt class="k-p">Plan</dt><dd>Table records in Postgres, our <span class="kw">Database</span> (<span class="kw">Relational Database</span>: rows and columns), queried with SQL.</dd></dl>
+<a class="ivp-ln" href="#ivp-a"><b>IVECO's problem A</b> continues here: SQL answers number questions on the Line-up tables.</a>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 4.5</span><span class="tt">PII mask</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Hide personal data before indexing.</dd><dt class="k-d">Idea</dt><dd>Privacy by design: personal data never enters the index.</dd><dt class="k-p">Plan</dt><dd>Mask it in every chunk before it is stored.</dd></dl>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 4.6</span><span class="tt">Evaluation runner</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Measure every combination.</dd><dt class="k-d">Idea</dt><dd>The same benchmark for every method = a fair comparison.</dd><dt class="k-p">Plan</dt><dd>Recall@k, MRR, fact recall, refusals, latency and cost on the 98 questions.</dd></dl>
+<a class="ivp-ln" href="#ivp-e"><b>IVECO's problem E</b> continues here: every method is scored on the same 98 questions.</a>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 4.7</span><span class="tt">Comparison for IVECO</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>The first answer to Process 3.</dd><dt class="k-d">Idea</dt><dd>Show the quality / latency / cost trade-off, not one winner.</dd><dt class="k-p">Plan</dt><dd>One table: extraction × index method, with quality, latency and cost.</dd></dl>
+<div class="ivp" id="ivp-e" data-ivp="E" data-short="Compare extraction &amp; indexing methods">
+<div class="ivp-h"><span class="ivp-tag">IVECO's problem E</span><span class="ivp-t">Same documents, different methods: compare quality, latency and cost</span><span class="ivs todo"><i></i>Not reached yet</span></div>
+<blockquote class="ivp-q">“Document ingestion and indexing, where the same source content could be processed using different indexing or extraction approaches and the resulting quality, latency and cost compared.”<cite>IVECO e-mail · 2 Dec 2026 · process 3 of 3</cite></blockquote>
+<dl class="ivp-d"><dt class="k-y">You raised</dt><dd class="k-y">Process 3, which you asked us to study.</dd><dt class="k-n">How we will solve it</dt><dd>The same Silver documents go through several chunking methods (Task 4.1) and embedding models (Task 4.2); each combination is scored on the 98 questions (Task 4.6).</dd><dt>Done when</dt><dd>One table shows every extraction × index method with its quality, latency and cost.</dd></dl>
+</div>
+</div>
+</div>
+<div class="tbk end"><button class="back" type="button">← Back to the card</button></div>
+</div>
+</article>
+<div class="hand"><div class="rail"><span class="ah"></span></div><div class="ht"><span>hands over</span>searchable knowledge bases</div></div>
+
+<div class="phase"><span class="pd"></span><span class="pt">Online · answer a question in &lt; ~20 s</span></div>
+
+<!-- STEP 5 · RAG -->
+<article class="st s-todo" id="s5" data-k="rag">
+<div class="rail"><span class="node">5</span></div>
+<div class="stc">
+<div class="vis">
+<div class="cap">Architecture · RAG</div>
+<div class="dg">
+<div class="n"><b>Question</b>Italian / English</div>
+<span class="ar">→</span>
+<div class="n hot"><b>Retrieve</b>+ rerank</div>
+<span class="ar">→</span>
+<div class="n"><b>LLM</b>writes the answer</div>
+<span class="ar">→</span>
+<div class="n ans"><b>Answer</b>with sources</div>
+</div>
+</div>
+<div class="txt">
+<div class="need-k" style="color:#5E636B">Not a separate IVECO need · every answer needs it</div>
+<h3>RAG</h3>
+<div class="pw">
+<div class="p why"><b>Why we need it</b>Every agent answers from the knowledge bases, not from memory.</div>
+<div class="w what"><b>What it does</b>Finds the right pieces, answers with sources, and refuses when there is no answer.</div>
+</div>
+<div class="foot"><span class="pill todo">Not started · 0 / 6 done</span><button class="go" type="button" aria-expanded="false" aria-controls="p-rag">See the <b>6</b> tasks <i>→</i></button></div>
+</div>
+</div>
+<div class="tpanel" id="p-rag" data-k="rag" hidden>
+<div class="tbk"><button class="back" type="button">← Back</button><span class="tcap">Step 5 of 10 · RAG · all tasks</span></div>
+<div class="tph">
+<div>
+<div class="need-k" style="color:#5E636B">Not a separate IVECO need · every answer needs it</div>
+<h3>RAG <span class="pill todo">Not started</span></h3>
+<p>From a question to an answer with sources, using the knowledge bases.</p>
+</div>
+<div class="pbox">
+<div class="pbar"><span class="g" style="width:0.0%"></span><span class="y" style="width:0.0%"></span></div>
+<div class="pnum"><b>0</b> of 6 done</div>
+<div class="where">Builds on: Gold knowledge bases (step 4)</div>
+</div>
+</div>
+<div class="fgw">
+<figure class="fg">
+<div class="fg-cap">One question, start to end <span class="fg-w">our answers after Task 5.6</span></div>
+<div class="fg-path">
+<div class="fg-b"><b>Question · C1-09 · Italian</b><div class="fg-qq">«Che autonomia può raggiungere l'IVECO Eurocargo CNG?»</div></div>
+<span class="fg-a">→</span>
+<div class="fg-b"><b>Find · best pieces</b><div class="fg-chunks"><i>piece 1 · score —</i><i>piece 2 · score —</i><i>piece 3 · score —</i></div></div>
+<span class="fg-a">→</span>
+<div class="fg-b fg-ok"><b>Answer with sources</b>Ours: <span class="fg-v">—</span><span class="fg-s">[1]</span><span class="fg-s">[2]</span><div class="fg-n">Expected: «Fino a 800 km.»</div></div>
+</div>
+<div class="fg-path">
+<div class="fg-b"><b>Question · C10-02 · Italian</b><div class="fg-qq">«Qual è la velocità massima dell'IVECO Daily 4x4?»</div></div>
+<span class="fg-a">→</span>
+<div class="fg-b fg-tbd"><b>Find</b>Nothing that answers it</div>
+<span class="fg-a">→</span>
+<div class="fg-b fg-no"><b>Refuse</b>Ours: <span class="fg-v">—</span><div class="fg-n">Expected: «La velocità massima non è indicata nelle fonti.»</div></div>
+</div>
+</figure>
+</div>
+<div class="tks">
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 5.1</span><span class="tt">Understand the question</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Know what the question is about.</dd><dt class="k-d">Idea</dt><dd>Turn the question into filters first, so the search is smaller.</dd><dt class="k-p">Plan</dt><dd>Self-query: vehicle or engine, language, knowledge base → filters.</dd></dl>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 5.2</span><span class="tt">Retrieve and rerank</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Find the best pieces, with a small context.</dd><dt class="k-d">Idea</dt><dd>Retrieve many, keep the best few (rerank): better answers, fewer tokens.</dd><dt class="k-p">Plan</dt><dd>Hybrid search, reranker, no duplicates.</dd></dl>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 5.3</span><span class="tt">Answer with sources</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Answer only from the found pieces.</dd><dt class="k-d">Idea</dt><dd>Grounded answers: every claim has a source.</dd><dt class="k-p">Plan</dt><dd>Answer in the question's language, citing document and page.</dd></dl>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 5.4</span><span class="tt">Refuse when there is no answer</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Handle questions that have no answer in the data.</dd><dt class="k-d">Idea</dt><dd>A refusal is better than a wrong answer.</dd><dt class="k-p">Plan</dt><dd>Say "not found"; tested with category C10.</dd></dl>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 5.5</span><span class="tt">SQL route</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Send each question to the right tool.</dd><dt class="k-d">Idea</dt><dd>Routing: no single tool answers every kind of question well.</dd><dt class="k-p">Plan</dt><dd>Numbers → SQL, text → vector search, mixed → both.</dd></dl>
+<a class="ivp-ln" href="#ivp-c"><b>IVECO's problem C</b> continues here: structured data, like your SQL sources, is answered with SQL.</a>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 5.6</span><span class="tt">Measure</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Prove that IVECO's Line-up and F1A problems are solved.</dd><dt class="k-d">Idea</dt><dd>Measure on IVECO's own failure cases.</dd><dt class="k-p">Plan</dt><dd>Fact recall, sources, refusals, latency and cost on the 98 questions.</dd></dl>
+<a class="ivp-ln" href="#ivp-a"><b>IVECO's problem A</b> is proven here: the benchmark questions on the Line-up tables.</a>
+<a class="ivp-ln" href="#ivp-b"><b>IVECO's problem B</b> is proven here: the benchmark questions on the F1A page.</a>
+</div>
+</div>
+<div class="tbk end"><button class="back" type="button">← Back to the card</button></div>
+</div>
+</article>
+<div class="hand"><div class="rail"><span class="ah"></span></div><div class="ht"><span>hands over</span>answers we can compare across models</div></div>
+
+<!-- STEP 6 · MODEL COMPARISON -->
+<article class="st s-todo" id="s6" data-k="mod">
+<div class="rail"><span class="node">6</span></div>
+<div class="stc">
+<div class="vis">
+<div class="cap">Architecture · LLM Gateway</div>
+<div class="dg">
+<div class="n"><b>Same</b>questions</div>
+<span class="ar">→</span>
+<div class="n hot"><b>LLM Gateway</b>approved models only</div>
+<span class="ar">→</span>
+<div class="stack"><span class="glab">Models</span><div class="n">small</div><div class="n">mid</div><div class="n">large</div><div class="n">vision</div></div>
+<span class="ar">→</span>
+<div class="n ok"><b>Pick</b>cheapest good-enough ✓</div>
+</div>
+<div class="cmp"><span class="k">compared on</span><span class="c">quality</span><span class="c">latency</span><span class="c">cost</span><span class="c">vision</span><span class="c">structured output</span><span class="c">tool calling</span><span class="c">reasoning</span></div>
+</div>
+<div class="txt">
+<div class="need-k">E-mail · Process 2</div>
+<h3>LLM cost &amp; answer comparison</h3>
+<div class="pw">
+<div class="p"><b>Problem today</b>There is no quick way to compare the answers and costs of different models.</div>
+<div class="w"><b>IVECO wants</b>The cheapest good-enough model for each task, judged on quality, latency, cost and needed capabilities (vision, structured output, tool calling, reasoning).</div>
+</div>
+<div class="foot"><span class="pill todo">Not started · 1 / 5 done</span><button class="go" type="button" aria-expanded="false" aria-controls="p-mod">See the <b>5</b> tasks <i>→</i></button></div>
+</div>
+</div>
+<div class="tpanel" id="p-mod" data-k="mod" hidden>
+<div class="tbk"><button class="back" type="button">← Back</button><span class="tcap">Step 6 of 10 · Model comparison · all tasks</span></div>
+<div class="tph">
+<div>
+<div class="need-k">E-mail · Process 2</div>
+<h3>Model comparison <span class="pill todo">Not started</span></h3>
+<p>The cheapest model that is good enough for each task.</p>
+</div>
+<div class="pbox">
+<div class="pbar"><span class="g" style="width:20.0%"></span><span class="y" style="width:0.0%"></span></div>
+<div class="pnum"><b>1</b> of 5 done</div>
+<div class="where">Builds on: RAG answers (step 5) · the platform (step 1)</div>
+</div>
+</div>
+<div class="fgw">
+<figure class="fg">
+<div class="fg-cap">Task 6.5 · how we pick a model <span class="fg-w">models after Task 6.2</span></div>
+<div class="fg-plot"><span class="fg-ya">Quality →</span><div class="fg-area"><span class="fg-zone">Pick: the cheapest model above the line</span><span class="fg-gl"><em>good enough</em></span></div><span class="fg-xa">Cost per answer →</span></div>
+</figure>
+<figure class="fg">
+<div class="fg-cap">Task 6.3 · what each model can do <span class="fg-w">after Task 6.3</span></div>
+<table class="fg-t"><thead><tr><th>Approved model</th><th>Vision</th><th>JSON</th><th>Tools</th><th>Reasoning</th></tr></thead>
+<tbody><tr><th><span class="fg-m" style="display:inline;color:#E8EAF0">gpt-oss-20b</span><span>Groq</span></th><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th><span class="fg-m" style="display:inline;color:#E8EAF0">gemini-flash</span><span>Google</span></th><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th><span class="fg-m" style="display:inline;color:#E8EAF0">gemini-4-hydrogen</span><span>Google</span></th><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th><span class="fg-m" style="display:inline;color:#E8EAF0">gemini-flash-lite</span><span>Google</span></th><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th><span class="fg-m" style="display:inline;color:#E8EAF0">qwen3.8-27b</span><span>Groq</span></th><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th><span class="fg-m" style="display:inline;color:#E8EAF0">gpt-oss-120b</span><span>Groq</span></th><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table>
+</figure>
+</div>
+<div class="tks">
+<div class="tk done">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 6.1</span><span class="tt">LLM Gateway with approved models</span><span class="pill done">Done</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>One <span class="kw">LLM Gateway</span> for every model call, approved models only.</dd><dt class="k-d">Idea</dt><dd>One gateway = one place for keys, models, limits and fallback.</dd><dt class="k-i">Implementation</dt><dd>LiteLLM with <span class="kw">Caching</span> in Redis (an <span class="kw">In-memory Database</span>), model aliases and automatic fallback.</dd></dl>
+<div class="ivp" id="ivp-f" data-ivp="F" data-short="Approved models only">
+<div class="ivp-h"><span class="ivp-tag">IVECO's problem F</span><span class="ivp-t">Only approved models inside the platform</span><span class="ivs ok"><i></i>Met</span></div>
+<blockquote class="ivp-q">“Models made available to platform agents must follow our Security and governance process. This does not prevent you from testing other models outside our platform using public or synthetic data for research purposes.”<cite>IVECO e-mail · 2 Dec 2026</cite></blockquote>
+<dl class="ivp-d"><dt class="k-y">You raised</dt><dd class="k-y">Models in the platform must pass your Security and governance process.</dd><dt class="k-s">How we met it</dt><dd>Every model call goes through one LLM Gateway that allows only approved models; other models: only outside the platform, with public data.</dd><dt class="k-n">Still open</dt><dd>Any model we propose still needs your technical, Security and compliance assessment.</dd></dl>
+</div>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 6.2</span><span class="tt">Side-by-side runner</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Compare models quickly.</dd><dt class="k-d">Idea</dt><dd>Same input for every model, so only the model changes.</dd><dt class="k-p">Plan</dt><dd>Same questions on several models → one table: answer, quality, latency, cost.</dd></dl>
+<div class="ivp" id="ivp-g" data-ivp="G" data-short="Quick model comparison">
+<div class="ivp-h"><span class="ivp-tag">IVECO's problem G</span><span class="ivp-t">Compare the answers and costs of different LLMs, quickly</span><span class="ivs todo"><i></i>Not reached yet</span></div>
+<blockquote class="ivp-q">“We should find a way to quickly compare the different LLMs' answers and costs.”<cite>IVECO e-mail · 2 Dec 2026 · process 2 of 3</cite></blockquote>
+<dl class="ivp-d"><dt class="k-y">You raised</dt><dd class="k-y">Process 2: there is no quick way to compare models today.</dd><dt class="k-n">How we will solve it</dt><dd>The same questions go to several models through the gateway; one table shows each answer's quality, latency and cost.</dd><dt>Done when</dt><dd>A new model is compared with the others in one run, without manual testing.</dd></dl>
+</div>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 6.3</span><span class="tt">Capability matrix</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Know what each model can do.</dd><dt class="k-d">Idea</dt><dd>Test the capabilities; do not trust the model card.</dd><dt class="k-p">Plan</dt><dd>Small tests: vision, structured output, tool calling, reasoning.</dd></dl>
+<a class="ivp-ln" href="#ivp-i"><b>IVECO's problem I</b> continues here: we test the capabilities you listed.</a>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 6.4</span><span class="tt">Small models on 4 tasks</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Are small models enough for IVECO's 4 simple tasks?</dd><dt class="k-d">Idea</dt><dd>Small models for simple tasks: enough quality, much lower cost.</dd><dt class="k-p">Plan</dt><dd>Classification, routing, metadata, simple extraction: accuracy against cost.</dd></dl>
+<div class="ivp" id="ivp-h" data-ivp="H" data-short="Small models for simple tasks">
+<div class="ivp-h"><span class="ivp-tag">IVECO's problem H</span><span class="ivp-t">Small models where they are good enough</span><span class="ivs todo"><i></i>Not reached yet</span></div>
+<blockquote class="ivp-q">“We would like to understand where smaller or less expensive models can perform a task with an acceptable quality level, without automatically relying on a large foundation model. The most relevant initial candidates are: request or document classification; routing to the appropriate agent or knowledge base; metadata extraction; simple structured extraction.”<cite>IVECO e-mail · 2 Dec 2026</cite></blockquote>
+<dl class="ivp-d"><dt class="k-y">You raised</dt><dd class="k-y">A large model is used even where a small one may be enough.</dd><dt class="k-n">How we will solve it</dt><dd>Your 4 tasks on small and large models: accuracy against cost.</dd><dt>Done when</dt><dd>For each task: the smallest model with acceptable quality, or proof that none is good enough.</dd></dl>
+</div>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 6.5</span><span class="tt">Pick and record</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Choose a model for each task.</dd><dt class="k-d">Idea</dt><dd>The cheapest model that is good enough, not the best one.</dd><dt class="k-p">Plan</dt><dd>Written into the gateway config.</dd></dl>
+<div class="ivp" id="ivp-i" data-ivp="I" data-short="Cheapest good-enough model">
+<div class="ivp-h"><span class="ivp-tag">IVECO's problem I</span><span class="ivp-t">The cheapest model that meets the requirements</span><span class="ivs todo"><i></i>Not reached yet</span></div>
+<blockquote class="ivp-q">“We would like to identify the least expensive model that still satisfies the quality and functional requirements of a specific task. The comparison should consider output quality, latency, cost and any required capabilities, such as vision, structured output, tool calling or reasoning.”<cite>IVECO e-mail · 2 Dec 2026</cite></blockquote>
+<dl class="ivp-d"><dt class="k-y">You raised</dt><dd class="k-y">The newest or largest model is not needed for every task.</dd><dt class="k-n">How we will solve it</dt><dd>Capabilities (Task 6.3) → quality, latency and cost (Task 6.2) → the cheapest model that passes, for each task → saved in the gateway config.</dd><dt>Done when</dt><dd>Every task has a chosen model, with the numbers that justify it.</dd></dl>
+</div>
+</div>
+</div>
+<div class="tbk end"><button class="back" type="button">← Back to the card</button></div>
+</div>
+</article>
+<div class="hand"><div class="rail"><span class="ah"></span></div><div class="ht"><span>hands over</span>the cheapest good-enough model for each task</div></div>
+
+<!-- STEP 7 · SKILLS -->
+<article class="st s-todo" id="s7" data-k="sk">
+<div class="rail"><span class="node">7</span></div>
+<div class="stc">
+<div class="vis">
+<div class="cap">Architecture · Router, Skills, agents</div>
+<div class="dg">
+<div class="stack"><div class="n hot"><b>Router</b>plans the work</div><div class="skills"><span class="sk on">spec_lookup</span><span class="sk on">compare_specs</span><span class="sk">draft_email</span><span class="sk">translate</span></div><span class="mini">Skill Registry: only the needed Skills</span></div>
+<span class="ar">→</span>
+<div class="stack"><span class="glab">In parallel</span><div class="n">Vehicles agent</div><div class="n">Engines agent</div><div class="n">Services agent</div></div>
+<span class="ar">→</span>
+<div class="n"><b>Aggregate</b>one answer</div>
+<span class="ar">→</span>
+<div class="n ans"><b>Answer</b>+ sources</div>
+</div>
+</div>
+<div class="txt">
+<div class="need-k">Project Description · Goal 1</div>
+<h3>Reusable Skills</h3>
+<div class="pw">
+<div class="p"><b>Problem today</b>Each project has one big prompt that holds every instruction.</div>
+<div class="w"><b>IVECO wants</b>Small, versioned Skills: only the ones a request needs go into the prompt, measured against the big prompt.</div>
+</div>
+<div class="foot"><span class="pill todo">Not started · 1 / 6 done</span><button class="go" type="button" aria-expanded="false" aria-controls="p-sk">See the <b>6</b> tasks <i>→</i></button></div>
+</div>
+</div>
+<div class="tpanel" id="p-sk" data-k="sk" hidden>
+<div class="tbk"><button class="back" type="button">← Back</button><span class="tcap">Step 7 of 10 · Skills · all tasks</span></div>
+<div class="tph">
+<div>
+<div class="need-k">Project Description · Goal 1</div>
+<h3>Multi-agent + Skills <span class="pill todo">Not started</span></h3>
+<p>One agent per knowledge base, a router, and only the Skills each request needs.</p>
+</div>
+<div class="pbox">
+<div class="pbar"><span class="g" style="width:16.7%"></span><span class="y" style="width:0.0%"></span></div>
+<div class="pnum"><b>1</b> of 6 done</div>
+<div class="where">Builds on: cheapest models (step 6) · Agentic Harness (step 1)</div>
+</div>
+</div>
+<div class="fgw">
+<figure class="fg fg-wide">
+<div class="fg-cap">Task 7.1 · Agentic Harness · IVECO's 6 steps</div>
+<div class="fg-loop">
+<div class="fg-st"><b>1</b>Start</div>
+<div class="fg-st fg-us"><b>2</b>Build the input<em>ours: pick the Skills</em></div>
+<div class="fg-st"><b>3</b>Ask the model</div>
+<div class="fg-st"><b>4</b>Answer or act?</div>
+<div class="fg-st fg-us"><b>5</b>Run tools &amp; sub-agents<em>ours: agents in parallel</em></div>
+<div class="fg-st"><b>6</b>Return the answer</div>
+<div class="fg-back"></div>
+<div class="fg-bk">↺ steps 2–5 repeat until there is an answer or a limit is hit</div>
+</div>
+</figure>
+<figure class="fg fg-wide">
+<div class="fg-cap">Task 7.6 · one big prompt vs Skills <span class="fg-w">token counts after Task 7.6</span></div>
+<div class="fg-tok">
+<div class="fg-tl"><span>Today · one big prompt with every instruction</span><span class="fg-v">— tokens</span></div>
+<div class="fg-trk"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="fg-tl"><span>With Skills · only what this question needs</span><span class="fg-v">— tokens</span></div>
+<div class="fg-trk"><i class="fg-sk"></i><i class="fg-sk"></i></div>
+</div>
+<div class="fg-k"><span><i class="fg-c1"></i>Instructions</span><span><i class="fg-c2"></i>Skills this question needs (e.g. spec_lookup, compare_specs)</span><span class="fg-n">Shape only</span></div>
+</figure>
+</div>
+<div class="tks">
+<div class="tk done">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 7.1</span><span class="tt">Agentic Harness</span><span class="pill done">Done</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>An engine that runs agents, like IVECO's harness.</dd><dt class="k-d">Idea</dt><dd>Behavior in configuration, not in code.</dd><dt class="k-i">Implementation</dt><dd>6 stages, driven by config: a new agent is one config file.</dd></dl>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 7.2</span><span class="tt">One agent per knowledge base</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>An agent for each knowledge base.</dd><dt class="k-d">Idea</dt><dd>Each agent knows one knowledge base well (separation of concerns).</dd><dt class="k-p">Plan</dt><dd>Vehicles, engines and services agents, each with its own tools.</dd></dl>
+<a class="ivp-ln" href="#ivp-j"><b>IVECO's problem J</b> continues here: one agent per knowledge base.</a>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 7.3</span><span class="tt">Router</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Plan the work for each question.</dd><dt class="k-d">Idea</dt><dd>Plan cheaply: a small model, or no LLM at all.</dd><dt class="k-p">Plan</dt><dd>A small model splits the question into tasks; simple cases need no LLM.</dd></dl>
+<a class="ivp-ln" href="#ivp-h"><b>IVECO's problem H</b> continues here: routing is one of your 4 small-model tasks.</a>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 7.4</span><span class="tt">Skill Registry</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Small Skills instead of one big prompt.</dd><dt class="k-d">Idea</dt><dd>Load only what the request needs (progressive disclosure).</dd><dt class="k-p">Plan</dt><dd>Versioned Skill folders; only the needed ones are loaded.</dd></dl>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 7.5</span><span class="tt">Parallel run and aggregation</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Run the agents together, return one answer.</dd><dt class="k-d">Idea</dt><dd>In parallel, total time is the slowest agent, not the sum.</dd><dt class="k-p">Plan</dt><dd>Parallel calls; combine without an extra LLM call.</dd></dl>
+<div class="ivp" id="ivp-j" data-ivp="J" data-short="Multi-agent answer">
+<div class="ivp-h"><span class="ivp-tag">IVECO's problem J</span><span class="ivp-t">Several agents, several knowledge bases, one answer</span><span class="ivs todo"><i></i>Not reached yet</span></div>
+<blockquote class="ivp-q">“One concrete example is a multi-agent use case in which different agents query different knowledge bases and their answers are then aggregated.”<cite>IVECO e-mail · 2 Dec 2026</cite></blockquote>
+<dl class="ivp-d"><dt class="k-y">You raised</dt><dd class="k-y">Your concrete multi-agent use case.</dd><dt>So far</dt><dd>The Agentic Harness runs agents from configuration (Task 7.1).</dd><dt class="k-n">How we will solve it</dt><dd>One agent per knowledge base (Task 7.2), a cheap router (Task 7.3), agents in parallel, answers combined with no extra LLM call.</dd><dt>Done when</dt><dd>One question gets one complete answer, with sources, from several knowledge bases.</dd></dl>
+</div>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 7.6</span><span class="tt">Baseline vs Skills</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Show IVECO what Skills change.</dd><dt class="k-d">Idea</dt><dd>Measure every change against a baseline.</dd><dt class="k-p">Plan</dt><dd>Big prompt against Skills: latency, tokens, quality.</dd></dl>
+</div>
+</div>
+<div class="tbk end"><button class="back" type="button">← Back to the card</button></div>
+</div>
+</article>
+<div class="hand"><div class="rail"><span class="ah"></span></div><div class="ht"><span>hands over</span>a working multi-agent system to measure</div></div>
+
+<!-- STEP 8 · LATENCY -->
+<article class="st s-todo" id="s8" data-k="lat">
+<div class="rail"><span class="node">8</span></div>
+<div class="stc">
+<div class="vis">
+<div class="cap">Architecture · time budget of one answer</div>
+<div class="tbar">
+<div class="tfill"><span style="flex:1">route</span><span style="flex:1.5">retrieve</span><span style="flex:2.6">agents in parallel</span><span style="flex:1.2">aggregate</span></div>
+<i class="limit"></i>
+</div>
+<div class="tscale"><span>0 s</span><span>~20 s limit</span></div>
+<div class="cmp"><span class="k">how</span><span class="c">cache</span><span class="c">routing without LLM</span><span class="c">parallel agents</span><span class="c">smaller context</span><span class="c">model cascade</span><span class="c">streaming</span></div>
+</div>
+<div class="txt">
+<div class="need-k">Project Description · Goal 2</div>
+<h3>Latency &amp; efficiency</h3>
+<div class="pw">
+<div class="p"><b>Problem today</b>A multi-agent answer needs many model calls, so it is slow and uses many tokens.</div>
+<div class="w"><b>IVECO wants</b>Less time and fewer tokens, through better prompts, routing, context and orchestration.</div>
+</div>
+<div class="foot"><span class="pill todo">Not started · 2 / 5 done</span><button class="go" type="button" aria-expanded="false" aria-controls="p-lat">See the <b>5</b> tasks <i>→</i></button></div>
+</div>
+</div>
+<div class="tpanel" id="p-lat" data-k="lat" hidden>
+<div class="tbk"><button class="back" type="button">← Back</button><span class="tcap">Step 8 of 10 · Latency · all tasks</span></div>
+<div class="tph">
+<div>
+<div class="need-k">Project Description · Goal 2</div>
+<h3>Latency &amp; cost <span class="pill todo">Not started</span></h3>
+<p>A complete multi-agent answer in under ~20 seconds, with fewer tokens.</p>
+</div>
+<div class="pbox">
+<div class="pbar"><span class="g" style="width:40.0%"></span><span class="y" style="width:0.0%"></span></div>
+<div class="pnum"><b>2</b> of 5 done</div>
+<div class="where">Builds on: the multi-agent system (step 7)</div>
+</div>
+</div>
+<div class="fgw">
+<figure class="fg">
+<div class="fg-cap">Task 8.3 · where the time goes in one answer <span class="fg-w">real times after Task 8.3</span></div>
+<div class="fg-wf">
+<span class="fg-lim"><em>20 s limit</em></span>
+<div><div class="fg-wl">Agents one after another</div><div class="fg-wt"><i style="left:0;width:4%"></i><i style="left:4%;width:8%"></i><i class="fg-ag" style="left:12%;width:23%"></i><i class="fg-ag" style="left:35%;width:23%"></i><i class="fg-ag" style="left:58%;width:23%"></i><i class="fg-mg" style="left:81%;width:11%"></i></div></div>
+<div><div class="fg-wl">Agents in parallel</div><div class="fg-wt fg-par"><i style="left:0;width:4%"></i><i style="left:4%;width:8%"></i><i class="fg-ag" style="left:12%;width:23%;top:4px"></i><i class="fg-ag" style="left:12%;width:20%;top:15px"></i><i class="fg-ag" style="left:12%;width:17%;top:26px"></i><i class="fg-mg" style="left:35%;width:11%"></i></div></div>
+</div>
+<div class="fg-k"><span><i class="fg-c1"></i>Route &amp; find</span><span><i class="fg-c2"></i>Agents</span><span><i class="fg-c3"></i>Merge</span><span class="fg-n">Shape only</span></div>
+</figure>
+</div>
+<div class="tks">
+<div class="tk done">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 8.1</span><span class="tt">Measurement in place</span><span class="pill done">Done</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Measure every model call.</dd><dt class="k-d">Idea</dt><dd>You cannot speed up what you do not measure.</dd><dt class="k-i">Implementation</dt><dd>Tokens, cost and latency logged to Table Storage, App Insights and Langfuse.</dd></dl>
+</div>
+<div class="tk done">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 8.2</span><span class="tt">Fast failover</span><span class="pill done">Done</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Switch quickly when a model fails.</dd><dt class="k-d">Idea</dt><dd>Fail fast: a quick switch beats waiting for a slow model.</dd><dt class="k-i">Implementation</dt><dd>10 s per attempt, no retries; found in the platform tests.</dd></dl>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 8.3</span><span class="tt">Time budget per stage</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Know where the ~20 s go.</dd><dt class="k-d">Idea</dt><dd>Find the bottleneck before optimizing.</dd><dt class="k-p">Plan</dt><dd>p50 and p95 for every stage.</dd></dl>
+<div class="ivp" id="ivp-k" data-ivp="K" data-short="Answer in under ~20 s">
+<div class="ivp-h"><span class="ivp-tag">IVECO's problem K</span><span class="ivp-t">A complete answer in under ~20 seconds</span><span class="ivs todo"><i></i>Not reached yet</span></div>
+<blockquote class="ivp-q">“The business requirement is to provide a sufficiently complete answer in under approximately 20 seconds.”<cite>IVECO e-mail · 2 Dec 2026 · about the multi-agent use case</cite></blockquote>
+<dl class="ivp-d"><dt class="k-y">You raised</dt><dd class="k-y">Your business requirement for the multi-agent case.</dd><dt>So far</dt><dd><ul class="ivp-why"><li>Every model call is measured (Task 8.1).</li><li>A failing or slow model is dropped after 10 s (Task 8.2).</li><li>Platform test: under 20 s (Task 1.6); multi-agent case: not yet.</li></ul></dd><dt class="k-n">How we will solve it</dt><dd>Measure each stage (p50, p95) and find the bottleneck; then turn on speed-ups one at a time and measure each (Tasks 8.4, 8.5).</dd><dt>Done when</dt><dd>The multi-agent answer stays under ~20 s and keeps its quality.</dd></dl>
+</div>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 8.4</span><span class="tt">12 speed-up techniques</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Faster and cheaper answers.</dd><dt class="k-d">Idea</dt><dd>Every technique behind a switch, so its effect can be measured.</dd><dt class="k-p">Plan</dt><dd>12 techniques (cache, routing, smaller context, streaming…), each with an on / off switch.</dd></dl>
+<a class="ivp-ln" href="#ivp-k"><b>IVECO's problem K</b> continues here: speed-ups, each measured, until the answer fits in ~20 s.</a>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 8.5</span><span class="tt">Ablation</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Prove what each technique changes.</dd><dt class="k-d">Idea</dt><dd>Change one thing at a time (ablation).</dd><dt class="k-p">Plan</dt><dd>Turn each one on and off, and measure.</dd></dl>
+</div>
+</div>
+<div class="tbk end"><button class="back" type="button">← Back to the card</button></div>
+</div>
+</article>
+<div class="hand"><div class="rail"><span class="ah"></span></div><div class="ht"><span>hands over</span>a fast, measured project, ready to move to another model</div></div>
+
+<div class="phase"><span class="pd"></span><span class="pt">When models change</span></div>
+
+<!-- STEP 9 · MIGRATION -->
+<article class="st s-todo" id="s9" data-k="mig">
+<div class="rail"><span class="node">9</span></div>
+<div class="stc">
+<div class="vis">
+<div class="cap">Architecture · Migration assistant</div>
+<div class="dg">
+<div class="n"><b>Project</b>prompt + model A</div>
+<span class="ar">→</span>
+<div class="n hot"><b>Adapt</b>prompt for model B</div>
+<span class="ar">→</span>
+<div class="n"><b>Benchmark</b>A vs B</div>
+<span class="ar">→</span>
+<div class="n ok"><b>Business</b>approves ✓</div>
+<span class="ar">→</span>
+<div class="n ans"><b>Switch</b>to model B</div>
+</div>
+</div>
+<div class="txt">
+<div class="need-k">E-mail · Process 1</div>
+<h3>Prompt &amp; model migration</h3>
+<div class="pw">
+<div class="p"><b>Problem today</b>When a model is retired or a better one appears, each prompt is re-tested and fixed by hand.</div>
+<div class="w"><b>IVECO wants</b>Less manual work, while the business still approves the change.</div>
+</div>
+<div class="foot"><span class="pill todo">Not started · 0 / 5 done</span><button class="go" type="button" aria-expanded="false" aria-controls="p-mig">See the <b>5</b> tasks <i>→</i></button></div>
+</div>
+</div>
+<div class="tpanel" id="p-mig" data-k="mig" hidden>
+<div class="tbk"><button class="back" type="button">← Back</button><span class="tcap">Step 9 of 10 · Migration · all tasks</span></div>
+<div class="tph">
+<div>
+<div class="need-k">E-mail · Process 1</div>
+<h3>Migration assistant <span class="pill todo">Not started</span></h3>
+<p>Move a project to a new model with less manual work, keeping business approval.</p>
+</div>
+<div class="pbox">
+<div class="pbar"><span class="g" style="width:0.0%"></span><span class="y" style="width:0.0%"></span></div>
+<div class="pnum"><b>0</b> of 5 done</div>
+<div class="where">Builds on: the benchmark (step 2) and a working project</div>
+</div>
+</div>
+<div class="fgw">
+<figure class="fg">
+<div class="fg-cap">Tasks 9.3–9.4 · compare, then the business decides <span class="fg-w">after Task 9.3</span></div>
+<div class="fg-ab">
+<div class="fg-b"><b>Model A · today</b><div class="fg-mx"><span>Score <span class="fg-v">—</span></span><span>Time <span class="fg-v">—</span></span><span>Cost <span class="fg-v">—</span></span></div></div>
+<div class="fg-b fg-us"><b>Model B · new, prompt adapted</b><div class="fg-mx"><span>Score <span class="fg-v">—</span></span><span>Time <span class="fg-v">—</span></span><span>Cost <span class="fg-v">—</span></span></div></div>
+</div>
+<div class="fg-dn">↓</div>
+<div class="fg-gate">
+<div class="fg-b fg-tbd">✗ Keep model A<span>rollback in one step</span></div>
+<div class="fg-dia">Business approves?</div>
+<div class="fg-b fg-ok">✓ Switch to model B</div>
+</div>
+</figure>
+</div>
+<div class="tks">
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 9.1</span><span class="tt">Input</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Start from the project's setup and the new model.</dd><dt class="k-d">Idea</dt><dd>A project is its configuration; moving it means changing the configuration.</dd><dt class="k-p">Plan</dt><dd>Read the prompt, model and settings from the project config.</dd></dl>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 9.2</span><span class="tt">Adapt the prompt</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Rewrite the prompt for the new model.</dd><dt class="k-d">Idea</dt><dd>Each model likes a different prompt style: adapt it automatically, not by hand.</dd><dt class="k-p">Plan</dt><dd>The assistant proposes an adapted prompt.</dd></dl>
+<div class="ivp" id="ivp-l" data-ivp="L" data-short="Prompt &amp; model migration">
+<div class="ivp-h"><span class="ivp-tag">IVECO's problem L</span><span class="ivp-t">Move a project to a new model with less manual work</span><span class="ivs todo"><i></i>Not reached yet</span></div>
+<blockquote class="ivp-q">“It is about migrating an existing project from one model to another, for example when an Azure model is discontinued or when a newer and better-performing model becomes available. Since prompts do not necessarily perform in the same way across different models, the prompt also needs to be reviewed and optimized for the target model. […] The interesting part for us would be reducing the manual effort while keeping the business validation step.”<cite>IVECO e-mail · 2 Dec 2026 · process 1 of 3</cite></blockquote>
+<dl class="ivp-d"><dt class="k-y">You raised</dt><dd class="k-y">Process 1: every migration means testing and fixing the prompt by hand.</dd><dt class="k-n">How we will solve it</dt><dd>Project config (Task 9.1) → prompt adapted to the new model (this task) → old vs new on the project's questions (Task 9.3) → business approval (Task 9.4) → switch, with rollback (Task 9.5).</dd><dt>Done when</dt><dd>A project moves to a new model with much less manual work, still approved by the business.</dd></dl>
+</div>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 9.3</span><span class="tt">Compare on the benchmark</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Show what changes with the new model.</dd><dt class="k-d">Idea</dt><dd>Decide with numbers, on the same benchmark.</dd><dt class="k-p">Plan</dt><dd>Old against new on the project's questions: answers, quality, latency, cost.</dd></dl>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 9.4</span><span class="tt">Business approval</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Keep IVECO's business approval.</dd><dt class="k-d">Idea</dt><dd>Automate the work, keep the human decision.</dd><dt class="k-p">Plan</dt><dd>Switch only after the business approves.</dd></dl>
+<a class="ivp-ln" href="#ivp-l"><b>IVECO's problem L</b> continues here: your business validation step stays.</a>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 9.5</span><span class="tt">Audit and rollback</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Keep a record of every change.</dd><dt class="k-d">Idea</dt><dd>Every change can be undone (rollback).</dd><dt class="k-p">Plan</dt><dd>Log every change; restore the old setup at once.</dd></dl>
+</div>
+</div>
+<div class="tbk end"><button class="back" type="button">← Back to the card</button></div>
+</div>
+</article>
+<div class="hand"><div class="rail"><span class="ah"></span></div><div class="ht"><span>hands over</span>every part built and measured</div></div>
+
+<div class="phase"><span class="pd"></span><span class="pt">At the end · prove and deliver</span></div>
+
+<!-- STEP 10 · EVALUATION -->
+<article class="st s-todo last" id="s10" data-k="eval">
+<div class="rail"><span class="node">10</span></div>
+<div class="stc">
+<div class="vis">
+<div class="cap">Architecture · final evaluation</div>
+<div class="dg">
+<div class="stack"><span class="glab">Tests</span><div class="n">Security</div><div class="n">Extensibility</div><div class="n">Load 1–30 req/s</div></div>
+<span class="ar">→</span>
+<div class="n hot"><b>Results</b>quality · latency · cost</div>
+<span class="ar">→</span>
+<div class="n"><b>Deliver</b>demo · report · slides</div>
+<span class="ar">→</span>
+<div class="n ans"><b>IVECO</b>recommendations</div>
+</div>
+</div>
+<div class="txt">
+<div class="need-k" style="color:#5E636B">Not a separate IVECO need · how we prove the results</div>
+<h3>Evaluation &amp; delivery</h3>
+<div class="pw">
+<div class="p why"><b>Why we need it</b>IVECO must be able to trust and reuse the results: safe, easy to extend, and able to scale.</div>
+<div class="w what"><b>What it does</b>Security, extensibility and load tests; then a demo, a report and recommendations for IVECO.</div>
+</div>
+<div class="foot"><span class="pill todo">Not started · 0 / 4 done</span><button class="go" type="button" aria-expanded="false" aria-controls="p-eval">See the <b>4</b> tasks <i>→</i></button></div>
+</div>
+</div>
+<div class="tpanel" id="p-eval" data-k="eval" hidden>
+<div class="tbk"><button class="back" type="button">← Back</button><span class="tcap">Step 10 of 10 · Evaluation · all tasks</span></div>
+<div class="tph">
+<div>
+<div class="need-k" style="color:#5E636B">Not a separate IVECO need · how we prove the results</div>
+<h3>Evaluation &amp; delivery <span class="pill todo">Not started</span></h3>
+<p>Prove that the results are safe, extensible and scalable, then hand them to IVECO.</p>
+</div>
+<div class="pbox">
+<div class="pbar"><span class="g" style="width:0.0%"></span><span class="y" style="width:0.0%"></span></div>
+<div class="pnum"><b>0</b> of 4 done</div>
+<div class="where">Builds on: every step (1–9)</div>
+</div>
+</div>
+<div class="fgw">
+<figure class="fg">
+<div class="fg-cap">Task 10.4 · final scorecard for IVECO <span class="fg-w">at the end</span></div>
+<table class="fg-t"><thead><tr><th>Measure</th><th>Baseline</th><th>Ours</th><th>Change</th></tr></thead><tbody>
+<tr><th>Answer quality<span>98 benchmark questions</span></th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Answer time · typical<span>p50</span></th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Answer time · slow<span>p95 · limit ~20 s</span></th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Cost per answer</th><td>—</td><td>—</td><td>—</td></tr>
+<tr><th>Tokens per answer</th><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table>
+</figure>
+</div>
+<div class="tks">
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 10.1</span><span class="tt">Security tests</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Prove the platform is safe.</dd><dt class="k-d">Idea</dt><dd>Attack our own system before others do.</dd><dt class="k-p">Plan</dt><dd>Malicious files, prompt injection, data leaks between roles.</dd></dl>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 10.2</span><span class="tt">Extensibility tests</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Prove it is easy to extend.</dd><dt class="k-d">Idea</dt><dd>Plugins and config: new parts plug in, the core stays the same.</dd><dt class="k-p">Plan</dt><dd>Add a new source, method, Skill and model; the core code should not change.</dd></dl>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 10.3</span><span class="tt">Load test</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Know how much traffic it can take.</dd><dt class="k-d">Idea</dt><dd>With a fake (mock) LLM, we measure only the platform, at no cost.</dd><dt class="k-p">Plan</dt><dd>1–30 requests per second with a mock LLM → a scale formula.</dd></dl>
+</div>
+<div class="tk">
+<div class="tkh"><span class="tdot"></span><span class="tn">Task 10.4</span><span class="tt">Delivery to IVECO</span><span class="pill todo">To do</span></div>
+<dl class="tkd"><dt class="k-t">Task</dt><dd>Hand everything to IVECO.</dd><dt class="k-d">Idea</dt><dd>Results IVECO can reuse: code, numbers and advice.</dd><dt class="k-p">Plan</dt><dd>Demo, report, slides and recommendations.</dd></dl>
+<div class="ivp" id="ivp-m" data-ivp="M" data-short="The main trade-off">
+<div class="ivp-h"><span class="ivp-tag">IVECO's problem M</span><span class="ivp-t">How model, orchestration and indexing choices change quality, latency and cost</span><span class="ivs todo"><i></i>Not reached yet</span></div>
+<blockquote class="ivp-q">“In particular, we are interested in understanding how different model, orchestration and indexing choices affect response quality, latency and cost.”<cite>IVECO e-mail · 2 Dec 2026 · your main concern</cite></blockquote>
+<dl class="ivp-d"><dt class="k-y">You raised</dt><dd class="k-y">Your main question.</dd><dt class="k-n">How we will solve it</dt><dd>Indexing: problem <a href="#ivp-e">E</a> (Step 4) · models: <a href="#ivp-g">G</a>, <a href="#ivp-h">H</a>, <a href="#ivp-i">I</a> (Step 6) · orchestration: <a href="#ivp-j">J</a>, <a href="#ivp-k">K</a> (Steps 7–8). The report puts them side by side, with recommendations.</dd><dt>Done when</dt><dd>You can choose a setup from one table: quality, latency and cost for each choice.</dd></dl>
+</div>
+</div>
+</div>
+<div class="tbk end"><button class="back" type="button">← Back to the card</button></div>
+</div>
+</article>
+</div>
+
+</section>
+
+<script>
+(function(){
+  var nav=document.querySelector('.stepnav');
+  var steps=[].slice.call(document.querySelectorAll('.st[data-k]'));
+  var LABEL={done:'Done',prog:'In progress',todo:'Not started'};
+  var canVT=typeof document.startViewTransition==='function'&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if(canVT)document.documentElement.classList.add('vt');
+  function pct(n,t){return t?(100*n/t).toFixed(1)+'%':'0%';}
+  function bar(d,p,t){return '<span class="g" style="width:'+pct(d,t)+'"></span><span class="y" style="width:'+pct(p,t)+'"></span>';}
+  function navH(){return nav?nav.getBoundingClientRect().height:0;}
+  function place(el){
+    var top=el.getBoundingClientRect().top,want=navH()+12;
+    if(top<want-2||top>innerHeight*0.45)window.scrollTo({top:Math.max(0,window.scrollY+top-want),behavior:'instant'});
+  }
+  var current=null;
+  function setOpen(st,on){
+    var card=st.querySelector('.stc'),panel=st.querySelector('.tpanel');
+    if(on===!panel.hidden)return;
+    function update(){
+      card.hidden=on;panel.hidden=!on;st.classList.toggle('is-open',on);
+      card.querySelector('.go').setAttribute('aria-expanded',on?'true':'false');
+      if(canVT){card.style.viewTransitionName=on?'':'vt-step';panel.style.viewTransitionName=on?'vt-step':'';}
+      place(on?panel:card);
+    }
+    function after(){
+      card.style.viewTransitionName='';panel.style.viewTransitionName='';
+      var f=on?panel.querySelector('.back'):card.querySelector('.go');if(f)f.focus({preventScroll:true});
+    }
+    if(canVT){
+      (on?card:panel).style.viewTransitionName='vt-step';
+      document.startViewTransition(update).finished.then(after,after);
+    }else{update();after();}
+    current=on?st:(current===st?null:current);
+  }
+  steps.forEach(function(st){
+    var card=st.querySelector('.stc'),panel=st.querySelector('.tpanel');
+    if(!card||!panel)return;
+    var t=panel.querySelectorAll('.tk').length,d=panel.querySelectorAll('.tk.done').length,p=panel.querySelectorAll('.tk.prog').length;
+    var s=d===t?'done':(p?'prog':'todo');
+    st.classList.remove('s-done','s-prog','s-todo');st.classList.add('s-'+s);
+    var a=nav&&nav.querySelector('a[href="#'+st.id+'"]');
+    if(a){a.classList.remove('s-done','s-prog','s-todo');a.classList.add('s-'+s);
+      a.title=LABEL[s]+' · '+d+' / '+t+' done'+(p?' · '+p+' in progress':'');
+      var nb=a.querySelector('.nb');if(nb)nb.innerHTML=bar(d,p,t);}
+    var fp=card.querySelector('.foot .pill');if(fp){fp.className='pill '+s;fp.textContent=LABEL[s]+' · '+d+' / '+t+' done';}
+    var gn=card.querySelector('.go b');if(gn)gn.textContent=t;
+    var hp=panel.querySelector('.tph h3 .pill');if(hp){hp.className='pill '+s;hp.textContent=LABEL[s];}
+    var pb=panel.querySelector('.pbar');if(pb)pb.innerHTML=bar(d,p,t);
+    var pn=panel.querySelector('.pnum');if(pn)pn.innerHTML='<b>'+d+'</b> of '+t+' done'+(p?' · '+p+' in progress':'');
+    card.addEventListener('click',function(){setOpen(st,true);});
+    [].forEach.call(panel.querySelectorAll('.back'),function(b){b.addEventListener('click',function(){setOpen(st,false);});});
+    var fold=panel.querySelector('.fold');
+    if(fold)fold.addEventListener('click',function(){
+      var ds=[].slice.call(panel.querySelectorAll('details.tk')),any=ds.some(function(x){return x.open;});
+      ds.forEach(function(x){x.open=!any;});fold.textContent=any?'Expand all':'Collapse all';
+    });
+  });
+  /* IVECO's problems: the boxes (.ivp) are the single source; chips, strips and big-picture letters are built from them */
+  var IVS=['ok','part','open','todo'];
+  function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+  function ivs(b){var e=b.querySelector('.ivs');if(!e)return 'todo';for(var i=0;i<IVS.length;i++)if(e.classList.contains(IVS[i]))return IVS[i];return 'todo';}
+  function ivl(b){var e=b.querySelector('.ivs');return e?e.textContent.trim().toLowerCase():'';}
+  steps.forEach(function(st){
+    var card=st.querySelector('.stc'),panel=st.querySelector('.tpanel');if(!card||!panel)return;
+    var t=panel.querySelectorAll('.tk').length,d=panel.querySelectorAll('.tk.done').length,p=panel.querySelectorAll('.tk.prog').length;
+    var s=d===t?'done':(p?'prog':'todo');
+    var n=document.querySelector('.bp-n[data-s="'+st.id+'"]');
+    if(n){n.classList.add('bs-'+s);
+      var bpp=n.querySelector(':scope>.bp-f>.bp-p');if(bpp)bpp.innerHTML='<span class="bp-bar">'+bar(d,p,t)+'</span>'+d+' / '+t+' tasks';
+      n.title='Step '+st.querySelector('.node').textContent+' · '+LABEL[s]+' · '+d+' / '+t+' tasks done';}
+    var boxes=[].slice.call(panel.querySelectorAll('.ivp[data-ivp]'));
+    if(!boxes.length)return;
+    boxes.sort(function(a,b){return a.getAttribute('data-ivp')<b.getAttribute('data-ivp')?-1:1;});
+    var L=boxes.map(function(b){return b.getAttribute('data-ivp');}),S=boxes.map(ivs),many=L.length>1;
+    var ok=S.filter(function(x){return x==='ok';}).length,todo=S.filter(function(x){return x==='todo';}).length;
+    var foot=card.querySelector('.foot');
+    if(foot){var chip=document.createElement('span');chip.className='ivp-chip';
+      chip.innerHTML='<i></i>IVECO\'s problem'+(many?'s ':' ')+L.join(' ')+' · '+(todo===L.length?'not reached yet':(ok===L.length?(many?'all solved':'solved'):ok+' of '+L.length+' solved'));
+      foot.insertBefore(chip,foot.querySelector('.go'));}
+    var tph=panel.querySelector('.tph');
+    if(tph){var sum=document.createElement('div');sum.className='ivp-sum';
+      sum.innerHTML='<b>IVECO\'s problem'+(many?'s':'')+' in this step</b>'+boxes.map(function(b,i){return '<a href="#'+b.id+'"><i class="'+S[i]+'"></i>'+L[i]+' · '+esc(b.getAttribute('data-short'))+': '+esc(ivl(b))+'</a>';}).join('');
+      tph.appendChild(sum);}
+    var lv=n&&n.querySelector(':scope>.bp-f>.bp-ivp');
+    if(lv)lv.innerHTML=boxes.map(function(b,i){return '<a class="bp-l '+S[i]+'" href="#'+b.id+'" title="IVECO\'s problem '+L[i]+' · '+esc(b.getAttribute('data-short'))+' · '+esc(ivl(b))+'">'+L[i]+'</a>';}).join('');
+  });
+  function showBox(t){
+    var st=t.closest('.st'),p=st&&st.querySelector('.tpanel');
+    function go(){t.scrollIntoView({behavior:'smooth',block:'start'});t.classList.add('ivp-hl');setTimeout(function(){t.classList.remove('ivp-hl');},1800);}
+    if(p&&p.hidden){setOpen(st,true);setTimeout(go,canVT?520:80);}else go();
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#ivp-"]'):null;if(!a)return;
+    var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
+    e.preventDefault();showBox(t);
+  });
+  var bpEl=document.querySelector('.bp');
+  if(bpEl)bpEl.addEventListener('click',function(e){
+    if(e.target.closest('a'))return;
+    var n=e.target.closest('.bp-n[data-s]');if(!n)return;
+    var a=n.querySelector(':scope>.bp-t');if(a)a.click();
+  });
+  var mh=/^#(ivp-[\w-]+)$/.exec(location.hash);
+  if(mh){var tb=document.getElementById(mh[1]);if(tb)showBox(tb);}
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&current)setOpen(current,false);});
+  var m=/^#tasks-([\w-]+)$/.exec(location.hash);
+  if(m){var st0=document.querySelector('.st[data-k="'+m[1]+'"]');if(st0)setOpen(st0,true);}
+  var links=nav?[].slice.call(nav.querySelectorAll('a')):[],byId={};
+  links.forEach(function(a){byId[a.getAttribute('href').slice(1)]=a;});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        links.forEach(function(l){l.classList.remove('on');});
+        var a=byId[e.target.id];
+        if(a){a.classList.add('on');if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft=a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2;}
+      });
+    },{rootMargin:'-40% 0px -55% 0px'});
+    steps.forEach(function(st){io.observe(st);});
+  }
+})();
+</script>
+
+</main>
+
+<footer style="border-top:1px solid #E3E3DE">
+<div class="wrap" style="padding-top:28px;padding-bottom:48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;font-size:13px;color:#5E636B">
+<span>IVECO AI Platform · Project Description</span>
+<span>End-to-end pipeline · from documents to multi-agent answers</span>
+</div>
+</footer>
+
+<script>
+/* figure chips: colour from the status of their task card (.tk) */
+(function(){
+  var st={};
+  [].forEach.call(document.querySelectorAll('.tk'),function(t){var n=t.querySelector('.tn');if(n)st[n.textContent.trim()]=t.classList.contains('done')?'fg-sd':(t.classList.contains('prog')?'fg-sp':'');});
+  [].forEach.call(document.querySelectorAll('[data-task]'),function(e){var c=st['Task '+e.getAttribute('data-task')];if(c)e.classList.add(c);});
+})();
+</script>
+</body>
+</html>
