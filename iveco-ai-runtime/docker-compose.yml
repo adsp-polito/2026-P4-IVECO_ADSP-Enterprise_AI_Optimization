@@ -1,0 +1,239 @@
+# IVECO IT AI Platform mock-up on one VM: one container per component of IVECO's Platform
+# Architecture, same boundaries. Production mapping: docs/azure_mapping.md.
+#
+# Entry point: only the Application Gateway, on 127.0.0.1:8443 (reach it through an SSH tunnel).
+# Every other port is bound to 127.0.0.1 or not published at all.
+# Networks:
+#   edge   gateway <-> identity, UI Backend, Core API Integration
+#   core   Function Apps <-> LLM Engine Adapter, Postgres, Redis, Qdrant (Azure services over egress)
+#   crawl  Crawler Worker only: internet egress; no route to other containers (Docker isolation) and
+#          none to the VM network or the metadata endpoint (scripts/vm/harden_network.sh)
+# Secrets: Key Vault. Our Function Apps read it at runtime with the VM's managed identity. The
+#   third-party images (LiteLLM, Postgres) and the isolated Crawler Worker get files rendered into
+#   /run/iveco (tmpfs, never on disk) by scripts/secrets/render.sh, which `make up` runs first.
+# Images: one image of ours (Dockerfile) for every component, from the Container Registry service.
+#   Third-party images are pinned by digest (the tag stays for readability): an update is a
+#   deliberate change. Pull the new tag, run the tests of the development repository, then replace
+#   the digest.
+
+x-app: &app
+  image: ${REGISTRY:-localhost:5000}/iveco/runtime:${IMAGE_TAG:-latest}
+  restart: unless-stopped
+  user: "${APP_UID:-1000}:${APP_GID:-1000}"
+  read_only: true
+  tmpfs: ["/tmp:size=64m,mode=1777"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  env_file: [.azure-resources.env]              # non-secret: Key Vault name, namespaces, regions
+  logging: {driver: json-file, options: {max-size: "10m", max-file: "3"}}
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+    interval: 30s
+    timeout: 5s
+    retries: 3
+    start_period: 40s
+  networks: [core]
+  volumes: ["./config:/app/config:ro"]              # live configuration (no rebuild for a config change)
+  deploy: {resources: {limits: {memory: 256m}}}
+
+x-env: &env
+  PLATFORM_CONFIG: /app/config/platform.yaml
+  OIDC_ISSUER: https://localhost:8443/identity
+  OIDC_AUDIENCE: iveco-web
+  OIDC_JWKS_URL: http://identity:8000/identity/discovery/keys
+  REDIS_URL: redis://redis:6379/1
+  LITELLM_URL: http://litellm:4000
+
+services:
+  # ------------------------------------------------------------------ Shared / Dedicated Services
+  postgres:                     # Instance DB + UI Backend DB (IVECO: Azure SQL)
+    image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d   # 16.16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-iveco}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_DB: iveco
+    secrets: [postgres_password]
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports: ["127.0.0.1:5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-iveco} -d iveco"]
+      interval: 5s
+      retries: 10
+    networks: [core]
+    deploy: {resources: {limits: {memory: 400m}}}
+
+  redis:                        # cache, rate limits (IVECO: Azure Cache for Redis)
+    image: redis/redis-stack-server:7.4.0-v3@sha256:7d8e657d60d525534d6abe96e7645ab30ef1b4f1ffedc6eeb2d4d4283b3a49b9
+    restart: unless-stopped
+    ports: ["127.0.0.1:6379:6379"]
+    volumes: [redis_data:/data]
+    networks: [core]
+    deploy: {resources: {limits: {memory: 300m}}}
+
+  qdrant:                       # vector search (IVECO: AI Search multi-instance)
+    image: qdrant/qdrant:v1.13.4@sha256:318c11b72aaab96b36e9662ad244de3cabd0653a1b942d4e8191f18296c81af0
+    restart: unless-stopped
+    ports: ["127.0.0.1:6333:6333"]
+    volumes: [qdrant_data:/qdrant/storage]
+    networks: [core]
+    deploy: {resources: {limits: {memory: 800m}}}
+
+  litellm:                      # LLM Engine Adapter (IVECO: Foundry / OpenAI / Bedrock behind one adapter)
+    image: ghcr.io/berriai/litellm:main-stable@sha256:83ead050a8e93842f3468a6cad3c43a0abb267915cdc84a0db8354cfd42dfd7c   # 1.111.1
+    restart: unless-stopped
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    env_file: [/run/iveco/litellm.env]
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+    volumes:
+      - ./infra/litellm/config.yaml:/app/config.yaml:ro
+    ports: ["127.0.0.1:4000:4000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_started}
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request;urllib.request.urlopen('http://localhost:4000/health/liveliness')\""]
+      interval: 15s
+      start_period: 240s
+      retries: 5
+    networks: [core]
+    deploy: {resources: {limits: {memory: 1536m}}}    # ~1 GB right after start (2026-12-05)
+
+  registry:                     # Container Registry (IVECO: Azure Container Registry)
+    image: registry:2.8.3@sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
+    restart: unless-stopped
+    ports: ["127.0.0.1:5000:5000"]
+    volumes: [registry_data:/var/lib/registry]
+    environment:
+      REGISTRY_STORAGE_DELETE_ENABLED: "true"
+    deploy: {resources: {limits: {memory: 128m}}}
+
+  # ------------------------------------------------------------------ edge
+  gateway:                      # Application Gateway
+    image: nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10   # 1.27.5
+    restart: unless-stopped
+    entrypoint: ["nginx", "-g", "daemon off;"]
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ./infra/gateway/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./infra/gateway/certs:/etc/nginx/certs:ro
+      - ./frontend:/usr/share/nginx/html:ro           # Front End (Web)
+    ports: ["127.0.0.1:8443:8443"]
+    depends_on: [identity, ui-backend-auth, ui-backend-noauth, integration-api]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--no-check-certificate", "-O", "/dev/null", "https://127.0.0.1:8443/health"]
+      interval: 30s
+      retries: 3
+    networks: [edge]
+    deploy: {resources: {limits: {memory: 64m}}}
+
+  identity:                     # Entra ID + App Registration (stand-in)
+    <<: *app
+    command: ["python", "-m", "src.platform.host", "src.identity.app:app"]
+    environment: {<<: *env, OTEL_SERVICE_NAME: identity}
+    networks: [edge]
+
+  ui-backend-auth:              # UI Backend Auth (+ UI Backend DB in postgres)
+    <<: *app
+    command: ["python", "-m", "src.platform.host", "src.backend.auth_api:app"]
+    environment: {<<: *env, OTEL_SERVICE_NAME: ui-backend-auth}
+    networks: [edge, core]
+
+  ui-backend-noauth:            # UI Backend No Auth
+    <<: *app
+    command: ["python", "-m", "src.platform.host", "src.backend.noauth_api:app"]
+    environment: {<<: *env, OTEL_SERVICE_NAME: ui-backend-noauth}
+    networks: [edge, core]
+
+  integration-api:              # Core API Integration (3rd-party apps)
+    <<: *app
+    command: ["python", "-m", "src.platform.host", "src.integration.api:app"]
+    environment: {<<: *env, OTEL_SERVICE_NAME: integration-api}
+    networks: [edge, core]
+
+  # ------------------------------------------------------------------ Core API layer
+  core-api:
+    <<: *app
+    command: ["python", "-m", "src.platform.host", "src.core.api:app"]
+    environment: {<<: *env, OTEL_SERVICE_NAME: core-api}
+
+  core-durable:
+    <<: *app
+    command: ["python", "-m", "src.platform.host", "src.core.durable:app"]
+    environment: {<<: *env, OTEL_SERVICE_NAME: core-durable}
+    volumes: ["./data/durable:/app/data/durable", "./config:/app/config:ro"]
+
+  indexing-api:
+    <<: *app
+    command: ["python", "-m", "src.platform.host", "src.core.indexing_api:app"]
+    environment: {<<: *env, OTEL_SERVICE_NAME: indexing-api, UPLOAD_TMP: /app/data/tmp}
+    tmpfs: ["/tmp:size=256m,mode=1777"]
+    volumes: ["./data:/app/data", "./config:/app/config:ro"]
+    deploy: {resources: {limits: {memory: 1g}}}
+
+  # ------------------------------------------------------------------ Process Orchestration
+  process-orchestration:        # Logic Apps "Indexing" and "Business Process"
+    <<: *app
+    command: ["python", "-m", "src.platform.host", "src.orchestration.engine:app"]
+    environment: {<<: *env, OTEL_SERVICE_NAME: process-orchestration}
+
+  # ------------------------------------------------------------------ Crawling
+  crawler-orchestration:        # Container Instance Crawling Orchestration
+    <<: *app
+    command: ["python", "-m", "src.platform.host", "src.crawl.orchestration:app"]
+    environment: {<<: *env, OTEL_SERVICE_NAME: crawler-orchestration}
+    volumes: ["./data/bronze/web:/app/data/bronze/web", "./config:/app/config:ro"]
+
+  crawler-worker:               # Container App Crawler Worker (isolated, see header)
+    <<: *app
+    restart: on-failure         # not restarted at boot before `make up` has re-applied the network rules
+    command: ["python", "-m", "src.platform.host", "src.crawl.worker:app"]
+    env_file: [/run/iveco/crawler.env]
+    environment:
+      OTEL_SERVICE_NAME: crawler-worker
+      SECRETS_BACKEND: env
+      QUEUE_BACKEND: servicebus
+      TABLE_BACKEND: memory
+      BLOB_BACKEND: none
+      TELEMETRY_BACKEND: appinsights
+      SERVICEBUS_QUEUE_SECRETS: crawl-jobs=sb-crawl-jobs-listen,crawl-results=sb-crawl-results-send
+      CRAWL_WORKER_REPLICAS: "1"
+    volumes: ["./data/bronze/web/blobs:/app/data/bronze/web/blobs", "./config/sources.yaml:/app/config/sources.yaml:ro"]
+    networks: [crawl]
+
+  # ------------------------------------------------------------------ operator tools (not running)
+  tools:                        # CLI: keys, users, crawl requests, workflow starts (`make ...`)
+    <<: *app
+    restart: "no"
+    profiles: [tools]
+    command: ["python", "-c", "print('use: docker compose run --rm tools python -m ...')"]
+    environment: {<<: *env, OTEL_SERVICE_NAME: tools, TELEMETRY_BACKEND: console}
+    networks: [core, edge]
+    tmpfs: ["/tmp:size=256m,mode=1777"]
+    volumes: ["./data:/app/data", "./config:/app/config:ro"]
+    healthcheck: {disable: true}
+    deploy: {resources: {limits: {memory: 512m}}}
+
+secrets:
+  postgres_password:
+    file: /run/iveco/postgres_password
+
+networks:
+  edge: {}
+  core: {}
+  crawl:
+    ipam: {config: [{subnet: 172.30.30.0/24}]}
+
+volumes:
+  pg_data:
+  redis_data:
+  qdrant_data:
+  registry_data:

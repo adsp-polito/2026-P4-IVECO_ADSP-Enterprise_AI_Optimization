@@ -1,0 +1,18 @@
+# Only code and configuration go into the image; never secrets or data.
+.git
+.env
+.env.*
+!.env.example
+.azure-resources.env
+data
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+docs
+scripts
+infra
+frontend
+eval/results
+*.md

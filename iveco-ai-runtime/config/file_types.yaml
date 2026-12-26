@@ -1,0 +1,39 @@
+# The file types the platform accepts: ONE list, read by
+#   - the security gate (src/ingest/security.py): which types may enter, with which file extensions;
+#   - the ETL's Detect step (etl/transform/detect.py): which family, so which converter.
+# So the gate and the ETL never disagree. A new format = one line here + its converter
+# (etl/transform/normalize/); a type that is not here is rejected (allowlist).
+# The type comes from the bytes (magic), never from the name; the extension only has to agree with it
+# (a program renamed '.pdf' is rejected).
+version: 1
+
+families:                # exact MIME types first, then prefixes (image/..., audio/..., video/...)
+  html:        {mime: [text/html], ext: [.html, .htm]}
+  pdf:         {mime: [application/pdf], ext: [.pdf]}
+  word:        {mime: [application/vnd.openxmlformats-officedocument.wordprocessingml.document,
+                       application/msword, application/vnd.oasis.opendocument.text, text/rtf, application/rtf],
+                ext: [.docx, .docm, .doc, .odt, .rtf]}
+  slides:      {mime: [application/vnd.openxmlformats-officedocument.presentationml.presentation,
+                       application/vnd.ms-powerpoint, application/vnd.oasis.opendocument.presentation],
+                ext: [.pptx, .pptm, .ppt, .odp]}
+  spreadsheet: {mime: [application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
+                       application/vnd.ms-excel, application/vnd.oasis.opendocument.spreadsheet],
+                ext: [.xlsx, .xlsm, .xls, .ods]}
+  structured:  {mime: [application/json, text/xml, application/xml], ext: [.json, .xml]}
+  delimited:   {mime: [text/csv, application/csv], ext: [.csv, .tsv]}
+  text:        {mime: [text/markdown], ext: [.md, .markdown]}
+  email:       {mime: [message/rfc822], ext: [.eml]}
+  archive:     {mime: [application/zip, application/x-7z-compressed, application/gzip, application/x-tar],
+                ext: [.zip, .7z, .gz, .tgz, .tar]}
+  cad:         {mime: [image/vnd.dxf], ext: [.dxf]}            # a drawing made of lines, not pixels
+  vector:      {mime: [image/svg+xml], ext: [.svg]}            # XML with real text inside, not pixels
+  image:       {prefix: [image/], ext: [.png, .jpg, .jpeg, .tif, .tiff, .webp, .bmp, .gif, .heic, .heif]}
+  audio:       {prefix: [audio/], ext: [.mp3, .wav, .m4a, .ogg, .oga, .opus, .flac, .aac]}
+  video:       {prefix: [video/], ext: [.mp4, .m4v, .mov, .mkv, .avi, .webm]}
+
+text_plain:              # text/plain says only "this is text": the extension tells which kind
+  delimited:  [.csv, .tsv]
+  structured: [.json, .yaml, .yml]
+  webarchive: [.mht, .mhtml]           # a saved web page is a MIME message
+  email:      [.eml]
+  text:       ["*"]                    # any other name: plain text (only read, never run)

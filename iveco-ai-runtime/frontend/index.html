@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IVECO AI Platform (mock-up)</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">IVECO AI Platform <span class="tag">mock-up · public data only</span></div>
+    <nav id="nav" hidden>
+      <button data-tab="chat">Chat</button>
+      <button data-tab="docs">Documents</button>
+      <button data-tab="admin" id="nav-admin" hidden>Admin</button>
+      <button data-tab="status">Status</button>
+      <span id="who"></span>
+      <button id="logout">Sign out</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="login" class="card narrow">
+      <h1>Sign in</h1>
+      <p class="muted">Identity stand-in for Entra ID (synthetic users).</p>
+      <form id="login-form">
+        <label>User <input name="username" autocomplete="username" required maxlength="100"></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required maxlength="200"></label>
+        <button type="submit">Sign in</button>
+        <p id="login-error" class="error" hidden></p>
+      </form>
+    </section>
+
+    <section id="chat" class="tab" hidden>
+      <aside class="card">
+        <button id="new-conv">New conversation</button>
+        <ul id="conv-list"></ul>
+      </aside>
+      <div class="card grow">
+        <div id="messages"></div>
+        <form id="ask-form">
+          <textarea name="content" rows="3" maxlength="8000" required placeholder="Ask about IVECO vehicles, FPT engines or IVECO services"></textarea>
+          <button type="submit">Send</button>
+        </form>
+        <p class="muted small">Knowledge bases are not connected to the agent yet (indexing step of the Roadmap).</p>
+      </div>
+    </section>
+
+    <section id="docs" class="tab" hidden>
+      <div class="card">
+        <h2>Upload a document</h2>
+        <form id="upload-form">
+          <input type="file" name="file" required>
+          <select name="kb" id="kb-select"></select>
+          <button type="submit">Upload</button>
+        </form>
+        <p id="upload-note" class="muted"></p>
+        <h2>My uploads</h2>
+        <table><thead><tr><th>File</th><th>KB</th><th>Document</th><th>Extraction</th></tr></thead><tbody id="doc-rows"></tbody></table>
+      </div>
+    </section>
+
+    <section id="admin" class="tab" hidden>
+      <div class="card">
+        <h2>Workflows (Process Orchestration)</h2>
+        <table><thead><tr><th>Workflow</th><th>Actions</th><th>Next scheduled run</th><th></th></tr></thead><tbody id="wf-rows"></tbody></table>
+        <p id="wf-note" class="muted"></p>
+      </div>
+    </section>
+
+    <section id="status" class="tab" hidden>
+      <div class="card">
+        <h2>Platform status</h2>
+        <table><tbody id="status-rows"></tbody></table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

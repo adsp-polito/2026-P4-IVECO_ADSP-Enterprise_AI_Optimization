@@ -1,0 +1,57 @@
+# IVECO IT AI Platform mock-up: wiring of the platform components (non-secret settings only).
+# Secrets live in Key Vault (names below are secret names, never values). Moving to IVECO's Azure
+# subscription changes this file and the environment (endpoints, SKUs, replicas), not the code.
+version: 1
+
+# Internal endpoints of the Function Apps (Docker DNS names on the 'core' network).
+# Production: the Azure Functions / Container Apps URLs. Env override: SERVICE_URL_<NAME>.
+services:
+  core-api: http://core-api:8000
+  core-durable: http://core-durable:8000
+  indexing-api: http://indexing-api:8000
+  process-orchestration: http://process-orchestration:8000
+  identity: http://identity:8000
+  llm-adapter: http://litellm:4000          # LLM Engine Adapter (LiteLLM)
+
+# Azure Service Bus (Basic tier): one queue per trigger, created by scripts/azure/provision.sh
+queues:
+  crawl_requests: crawl-requests            # Process Orchestration -> Crawling Orchestration
+  crawl_jobs: crawl-jobs                    # Crawling Orchestration -> Crawler Worker
+  crawl_results: crawl-results              # Crawler Worker -> Crawling Orchestration
+  ingest_jobs: ingest-jobs                  # Crawling Orchestration / Indexing API -> extraction
+  durable_jobs: durable-jobs                # Core Durable starter -> orchestrations
+
+# Azure Table Storage (Dedicated Services)
+tables:
+  runs: pipelineruns                        # crawl and extraction runs
+  durable: durableinstances                 # Core Durable instances (status, progress, output)
+  workflows: workflowruns                   # Process Orchestration run history
+  audit: auditlog                           # one row per model call
+  apikeys: apikeys                          # 3rd-party app keys (SHA-256 only)
+  modelhealth: modelhealth                  # result of the model health workflow
+
+# IVECO "project": one use case with its own approved models (governance) and knowledge bases.
+projects:
+  tech-qa:
+    description: Technical Q&A on the public IVECO Italy and FPT Industrial pages
+    models: [tier-small, tier-mid, tier-large, gemini-lite, backup-mid, backup-small]
+    default_model: tier-mid
+    kbs: [vehicles, engines, services]
+    max_tokens: 1024                        # cap per call
+    timeout_s: 20                           # IVECO target: complete answer in under ~20 s
+    max_input_chars: 200000
+
+# App roles (Entra ID app roles in production) -> permissions. Checked by the UI Backend.
+roles:
+  reader:   {kbs: [vehicles, engines, services], upload: false}
+  engineer: {kbs: [vehicles, engines, services], upload: true}
+  services: {kbs: [services], upload: false}
+  admin:    {kbs: ["*"], upload: true, admin: true}
+
+# Who may call which Function App: one key per caller, in Key Vault as fnkey-<app>--<caller>
+# (like the named keys of a Function App). "tools" = the operator CLI container.
+callers:
+  core-api: [core-durable, integration-api, ui-backend-auth, process-orchestration, tools]
+  core-durable: [ui-backend-auth, process-orchestration, tools]
+  indexing-api: [ui-backend-auth, process-orchestration, tools]
+  process-orchestration: [ui-backend-auth, tools]

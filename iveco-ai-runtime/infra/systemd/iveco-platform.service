@@ -1,0 +1,20 @@
+# Starts the platform at every VM boot: `make up` = Key Vault secrets -> /run/iveco (a tmpfs, empty
+# after a reboot), the Crawler Worker network rules (iptables, not kept over a reboot), then every
+# container. Without it, Docker restarts the containers but LiteLLM and Postgres find no secrets.
+# Install once: make boot-service      Remove: sudo systemctl disable --now iveco-platform.service
+[Unit]
+Description=IVECO AI Runtime mock-up (make up: secrets, network rules, containers)
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=azureuser
+WorkingDirectory=/home/azureuser/iveco-ai-runtime
+ExecStart=/usr/bin/make up
+TimeoutStartSec=900
+
+[Install]
+WantedBy=multi-user.target

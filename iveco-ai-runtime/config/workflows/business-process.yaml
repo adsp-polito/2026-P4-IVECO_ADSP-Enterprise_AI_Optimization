@@ -1,0 +1,22 @@
+# Workflow "business-process" (IVECO: Logic App "Business Process"). Run by src/orchestration/engine.py.
+# Weekly model health check: one small uncached call per approved model of the project through
+# Core API. A retired or failing model shows up in table 'modelhealth' (input to prompt & model
+# migration, IVECO process 1).
+name: business-process
+description: model health check, one call per approved model; failing or retired models are flagged
+trigger:
+  recurrence: {every_hours: 168}
+actions:
+  - id: start
+    type: http
+    app: core-durable
+    method: POST
+    path: /v1/orchestrations/model-health
+    body: {input: {project: tech-qa}}
+  - id: wait
+    type: until
+    get: {type: http, app: core-durable, method: GET, path: "/v1/orchestrations/{{actions.start.body.instance_id}}"}
+    condition: {path: status, in: [Completed]}
+    fail_if: {path: status, in: [Failed, Terminated]}
+    interval_s: 15
+    timeout_s: 1800

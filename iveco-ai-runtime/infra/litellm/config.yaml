@@ -1,0 +1,95 @@
+# LiteLLM gateway: one endpoint, model tiers, fallbacks, cache, cost tracking.
+# Model IDs change often: verify current free-tier names on Day 1 and update here only.
+
+model_list:
+  # tier-small: fast & cheap -> decomposer, router fallback
+  - model_name: tier-small
+    litellm_params:
+      model: groq/openai/gpt-oss-20b        # verified 2026-11-30: ~140ms
+      api_key: os.environ/GROQ_API_KEY
+      rpm: 25
+
+  # Verified on free tier 2026-11-30:
+  #   gemini-flash-lite-latest -> OK | gemini-flash-latest -> often "high demand"
+  #   gemini-pro-latest / gemini-4-neon -> no free quota
+  # 2026-12-05: gemini-flash-latest hung for 90 s or answered 503 "high demand" (lite: ~1 s)
+
+  # tier-mid: default skill execution
+  - model_name: tier-mid
+    litellm_params:
+      model: gemini/gemini-flash-latest
+      api_key: os.environ/GEMINI_API_KEY
+      rpm: 8
+
+  # tier-large: baseline + hard reasoning (best free model available)
+  - model_name: tier-large
+    litellm_params:
+      model: gemini/gemini-4-hydrogen
+      api_key: os.environ/GEMINI_API_KEY
+      rpm: 4
+      timeout: 30                          # offline baseline / hard reasoning, not interactive
+
+  # reliable free fallback (verified working)
+  - model_name: gemini-lite
+    litellm_params:
+      model: gemini/gemini-flash-lite-latest
+      api_key: os.environ/GEMINI_API_KEY
+      rpm: 12
+
+  # vision: scanned docs / charts (escalation only)
+  - model_name: vision
+    litellm_params:
+      model: gemini/gemini-flash-lite-latest
+      api_key: os.environ/GEMINI_API_KEY
+      rpm: 12
+      timeout: 60                          # page images in offline extraction jobs
+
+  # backups
+  # GitHub Models: token stored, API returned non-standard responses on 2026-11-30 -> not used yet
+  - model_name: backup-mid
+    litellm_params:
+      model: groq/qwen/qwen3.8-27b           # verified 2026-11-30: ~165ms
+      api_key: os.environ/GROQ_API_KEY
+      rpm: 20
+  - model_name: backup-small
+    litellm_params:
+      model: groq/openai/gpt-oss-120b       # verified 2026-11-30: ~200ms
+      api_key: os.environ/GROQ_API_KEY
+      rpm: 20
+
+  # prompt-injection classifier (security layer)
+  - model_name: guard
+    litellm_params:
+      model: groq/meta-llama/llama-prompt-guard-2-86m
+      api_key: os.environ/GROQ_API_KEY
+      rpm: 30
+
+router_settings:
+  fallbacks:
+    - tier-mid: [gemini-lite, backup-mid, backup-small]
+    - tier-large: [tier-mid, gemini-lite, backup-mid]
+    - tier-small: [gemini-lite, backup-small]
+    - vision: [backup-mid]
+  # An agent answers within its time budget (20 s, config/agents/*.yaml), so a slow or overloaded
+  # provider may not use it up: 10 s per attempt (more for tier-large and vision, see above), no
+  # retry of the same deployment after a timeout or a server error (straight to the fallback), one
+  # retry after a rate limit, and a deployment that fails is set aside for a minute.
+  timeout: 10
+  num_retries: 1
+  retry_after: 1
+  retry_policy: {TimeoutErrorRetries: 0, InternalServerErrorRetries: 0, RateLimitErrorRetries: 1}
+  allowed_fails: 1
+  cooldown_time: 60
+
+litellm_settings:
+  cache: true
+  cache_params:
+    type: redis
+    ttl: 604800          # 7 days: never pay twice for the same call
+  success_callback: ["langfuse"]
+  failure_callback: ["langfuse"]
+  drop_params: true
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  max_budget: 0          # free tiers only; spend is tracked, not billed

@@ -1,0 +1,11 @@
+# Users and app registration of the identity stand-in (IVECO: Entra ID). Synthetic users only.
+# Roles are the app roles of config/platform.yaml (Entra: app roles assigned to users or groups).
+# Passwords are never stored here: only scrypt hashes, in Key Vault ('identity-pw-<user>'),
+# set with `make identity-user name=<user>` (prints a random password once).
+client_id: iveco-web                     # App Registration (audience of the access tokens)
+token_ttl_s: 3600
+users:
+  demo.reader:   {name: Demo Reader,   roles: [reader]}
+  demo.engineer: {name: Demo Engineer, roles: [engineer]}
+  demo.services: {name: Demo Services, roles: [services]}
+  demo.admin:    {name: Demo Admin,    roles: [admin]}
