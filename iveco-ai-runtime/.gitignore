@@ -1,0 +1,12 @@
+.env
+/data/
+/eval/results/
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+.pytest_cache/
+.DS_Store
+.azure-resources.env
+/infra/gateway/certs/
+.image-tag

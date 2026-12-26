@@ -1,0 +1,56 @@
+# Pages that carry their content as JSON (a headless CMS): read by their tags, not by their HTML.
+# JavaScript may draw the text in the browser, so the HTML can come without it; the JSON inside the
+# page always has it, and the CMS already tags every part. One file for both users of these rules,
+# so they always agree:
+#   the crawler  (src/crawl/discover.py)              which pictures of a page to download
+#   the ETL      (etl/transform/parse/page_json.py)   what to read from the page
+# Shared code: src/crawl/page_json.py. A new site on the same CMS = its tags here, not code.
+
+sitecore_jss:                    # Sitecore JSS: www.iveco.com, www.fptindustrial.com
+  version: 7                     # bump when the reader builds the page differently: these pages are parsed again
+                                 # (7, 26 Dec: scripts and styles out of titles too, not only out of rich text)
+  script_id: __JSS_STATE__       # <script id="..."> that holds the page JSON
+  areas: [jss-main]              # page areas to read; jss-header (menu), jss-footer ... are left out
+  max_depth: 32                  # parts nested deeper are not read (real pages: 5 levels at most)
+  skip_parts:                    # parts (componentName) with no information, or read by another reader
+    - BreadcrumbModule           # navigation (IVECO)
+    - Breadcrumb                 # navigation (FPT)
+    - TransactionalBannerModule  # dealer-search banner, the same on every IVECO page
+    - FormContainerModule        # contact form
+    - FormModule
+    - FabFloatingModule          # buttons: floating buttons
+    - QuickActionsModule         # buttons: contact, configurator, dealer, offers
+    - GlobalButtonModule         # a button
+    - BackToTopModule            # a button
+    - LinksListModule            # a list of links (buttons)
+    - CxContactUs                # contact box (FPT)
+    - CtaList                    # newsletter call (FPT)
+    - LogoWall                   # customer logos: logos are always left out
+    - DataTableModule            # IVECO range grids: read from the page as tables (etl.yaml sources.*.div_tables)
+    - EngineModelCards           # FPT engine data: read as spec cards (etl readers.py embedded_json)
+  skip_fields:                   # button and link tags inside other parts: never read, nor what is inside them
+    [Button, Button1, Button2, Buttons, AdditionalButtons, Links, Link, Modal Link, Cta, ctaList,
+     Text Mobile, Modal Text, ButtonLabel, firstLinkLabel, secondLinkLabel, thirdLinkLabel]
+
+  # Text: the tags that hold information (found on all 65 pages). Their order on a page comes from
+  # the page itself, never from these lists. Every other text tag (styles, ids, SEO) is left out.
+  titles: [Title, title, legendTitle]      # the heading of a part
+  texts: [Description, Subtitle, Label, fullDescription, Family Description Text, familySummary,
+          familyName, subApplicationName, groupName, powerRange, content, text, Table]   # content
+  one_value: [Before, Number, After]       # pieces of one number ('Fino a' '400' 'km*'), joined in this order
+
+  # Pictures. Design pictures are left out by their tag: never downloaded, never read. Every other
+  # picture of a part that is read (a picture tag, or an <img> inside a text) may hold information:
+  # the crawler downloads it and the ETL checks it one by one (etl/transform/parse/pictures.py):
+  # a plain photo, a logo or decoration is left out; text, tables, charts, diagrams are read.
+  # Only tags whose pictures are design by their role are here. A tag NAME is not enough: on 24 Dec
+  # 'Background Image' (a slide's picture) held feature diagrams (blind spot, lane keeping, cruise
+  # control) and a map of parts depots, so it is checked like any picture.
+  design_pictures:               # picture tags that are only design
+    - Icon Scroll                # 'scroll down' arrow
+    - icon                       # link icons: customer logos (logos are always left out)
+    - OverlayBg                  # coloured shape behind a slide's picture (FPT)
+  mobile_copies:                 # phone copy -> its desktop picture: the copy is left out when the
+    Image Mobile: Image          # desktop picture is in the same part (else the copy is the picture)
+    MobileImage: Image
+    Background Image Mobile: Background Image

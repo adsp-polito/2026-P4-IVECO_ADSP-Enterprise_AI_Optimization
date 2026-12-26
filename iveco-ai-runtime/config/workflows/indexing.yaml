@@ -1,0 +1,32 @@
+# Workflow "indexing" (IVECO: Logic App "Indexing"). Run by src/orchestration/engine.py.
+# Weekly: re-crawl the public sources (conditional GET: unchanged pages cost one request each),
+# then extract the new and changed documents. Manual start: UI (admin) or `make workflow name=indexing`.
+name: indexing
+description: re-crawl the public IVECO / FPT sources, then extract the new and changed documents
+trigger:
+  recurrence: {every_hours: 168}
+actions:
+  - id: crawl
+    type: queue.send
+    queue: crawl_requests
+    body: {v: 1, kind: crawl, run_id: "{{run.id}}", refresh: true, extract: false, requested_by: "workflow:indexing"}
+  - id: wait_crawl
+    type: until
+    get: {type: table.get, table: runs, partition: crawl, row: "{{run.id}}"}
+    condition: {path: status, in: [Completed, Partial]}
+    fail_if: {path: status, in: [Failed]}
+    interval_s: 30
+    timeout_s: 7200
+  - id: extract
+    type: http
+    app: indexing-api
+    method: POST
+    path: /v1/runs
+    body: {catalog: web}
+  - id: wait_extract
+    type: until
+    get: {type: http, app: indexing-api, method: GET, path: "/v1/runs/{{actions.extract.body.run_id}}"}
+    condition: {path: status, in: [Completed]}
+    fail_if: {path: status, in: [Failed]}
+    interval_s: 30
+    timeout_s: 7200

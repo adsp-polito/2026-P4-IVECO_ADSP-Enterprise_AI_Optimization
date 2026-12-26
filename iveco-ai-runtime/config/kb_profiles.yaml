@@ -1,0 +1,23 @@
+# Knowledge-base profiles. IVECO's KBs are heterogeneous, so extraction and indexing are
+# configured per KB instead of one global setting. Read by the ingestion lab
+# (src.ingest.run_approaches) and, later, by the indexing lab.
+
+vehicles:
+  description: IVECO Italy vehicle range pages (line-up, engines, dimensions, cabs)
+  sources: [iveco_it_vehicles]
+  language: it
+  # availability legend printed under the IVECO line-up tables
+  symbols: {"⚊": "non disponibile", "•": "disponibile"}
+
+engines:
+  description: FPT Industrial on-road engine pages (model cards) and the On-Road brochure (datasheets)
+  sources: [fpt_onroad_engines]
+  language: en
+  # brochure datasheets: a dot in "Off-the-shelf configuration availability"
+  symbols: {"•": "available"}
+
+services:
+  description: IVECO Italy services and transport missions pages
+  sources: [iveco_it_services]
+  language: it
+  symbols: {}

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "silver_element/1",
+  "title": "Silver element, version 1: the contract between the ETL (etl/) and Indexing",
+  "description": "One line of data/silver*/<approach>/<kb>/<doc_id>.jsonl. Same fields as src/ingest/extract_pdf.Element, so Indexing reads every extraction approach the same way. A breaking change = a new version (meta.schema).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["doc_id", "element_id", "collection", "type", "page", "text", "section_path", "table", "meta", "extractor"],
+  "properties": {
+    "doc_id": {"type": "string", "minLength": 1},
+    "element_id": {"type": "string", "pattern": "^.+:[0-9]+$", "description": "<doc_id>:<n>, n = reading order"},
+    "collection": {"type": "string", "description": "knowledge base (kb)"},
+    "type": {"enum": ["title", "text", "table", "record"],
+             "description": "record = one table row or one data object, every value with its header"},
+    "page": {"type": "integer", "minimum": 1, "description": "1-based; 1 for files without pages"},
+    "text": {"type": "string", "minLength": 1},
+    "section_path": {"type": "array", "items": {"type": "string"}, "description": "headings above the element"},
+    "table": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "object", "required": ["columns", "rows"],
+         "properties": {"columns": {"type": "array", "items": {"type": "string"}},
+                        "rows": {"type": "array", "items": {"type": "array", "items": {"type": "string"}}}}}
+      ]
+    },
+    "meta": {
+      "type": "object",
+      "required": ["schema", "method", "url", "kb", "source", "data_class", "file"],
+      "properties": {
+        "schema": {"const": "silver/1"},
+        "method": {"enum": ["docling", "structure", "rules", "llm", "vision", "asr", "reader", "embedded-json"],
+                   "description": "how the element was made (etl/load/silver.py)"},
+        "url": {"type": "string"},
+        "kb": {"type": "string"},
+        "source": {"type": "string"},
+        "language": {"type": "string"},
+        "doc_title": {"type": "string"},
+        "data_class": {"enum": ["public", "internal", "confidential"]},
+        "file": {"type": "string", "description": "the file of the document (a zip member or attachment is a part)"},
+        "part": {"type": "string", "description": "doc_id of the part (file inside a container)"},
+        "record_kind": {"type": "string", "description": "table_row | chart_point | spec_card | data_object | drawing_text ..."},
+        "fields": {"type": ["object", "null"], "description": "header -> value of a record"},
+        "model": {"type": "string", "description": "the model, for method llm / vision"},
+        "grounded": {"type": "boolean", "description": "vision: the copied numbers were seen by OCR"},
+        "picture_class": {"type": "string", "description": "class of the picture (Docling's classifier, or the file for a stored chart)"},
+        "ocr_in_picture": {"type": "boolean", "description": "text found by OCR inside a picture the model did not read"},
+        "ocr_weak": {"type": "boolean", "description": "vision: a pixel page whose OCR was weak, read again (pages.py); its OCR text is kept too"},
+        "picture_place": {"type": "string", "description": "a web picture read by the vision model: tag (a picture of a page part) | text (inside a text)"},
+        "picture_kind": {"type": "string", "description": "a web picture read by the vision model: its kind as the model says (diagram, chart, drawing, pictogram, screenshot …); a screenshot's numbers are example values, not specs"},
+        "vision_cells": {"type": "integer", "description": "a table: cells whose picture the vision model read (its label is shown with the cell's text; the structure comes from the cell's own text)"},
+        "drawn_marks": {"type": "integer", "description": "a table from a PDF: cells whose value is a mark drawn on the page (a dot or a tick, no text), written as config tables.drawn_marks.symbol (etl/transform/tables/drawn_marks.py)"},
+        "header_rule": {"enum": ["marks", "marks+types", "types", "rules", "judge"], "description": "a table read from the file (method structure / rules) and its records: how its header rows were found (etl/transform/tables/header.py; judge = the LLM header judge, header_judge.py)"},
+        "header_doubt": {"type": "string", "description": "the header rows of this table are not sure (why): the answer of the marks is kept, for the LLM header judge"},
+        "header_judge": {"type": "string", "description": "header_rule judge: the judge's answer (orientation rows | columns, header lines) and its reason"},
+        "layer": {"enum": ["notes", "comment"], "description": "text outside the page body that a person still reads (Docling's notes layer): speaker notes | a reviewer's comment"}
+      }
+    },
+    "extractor": {"type": "string"}
+  }
+}

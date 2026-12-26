@@ -1,0 +1,70 @@
+# Crawling layer (IVECO: Container Instance Crawling Orchestration -> Container App Crawler Worker).
+# One entry per external source. Adding a source = one entry here (+ a discovery plugin in
+# src/crawl/discover.py only if the site needs special discovery). Public data only.
+#
+# Data sources were chosen by IVECO (e-mail of 2 Dec 2026): public IVECO Italy and FPT Industrial
+# web pages, whose line-up tables, model spec cards, datasheets and charts are not indexed
+# correctly by today's text-only indexing.
+
+defaults:
+  user_agent: "IVECO-AI-Runtime-ResearchBot/1.0 (+Politecnico di Torino student project; public data only)"
+  min_interval_s: 2.0           # politeness: at most one request every 2 s per host
+  timeout_s: 40
+  max_bytes: 26214400           # 25 MB per response
+  respect_robots: true          # RFC 9309
+  allowed_types: [text/html, application/pdf, image/png, image/jpeg, image/webp, image/gif,
+                  application/xml, text/xml, text/plain]
+
+sources:
+  # ---------------------------------------------------------------- KB "vehicles" (Italian)
+  - id: iveco_it_vehicles
+    kb: vehicles
+    language: it
+    doc_prefix: IVECO_IT
+    allow_hosts: [www.iveco.com]
+    discover:
+      - plugin: sitemap
+        url: https://www.iveco.com/italy/sitemap.xml
+        include: '^https://www\.iveco\.com/italy/(Daily|eDaily|Eurocargo|S-Way|S-eWay|X-Way|T-Way)/[^/?#]+$'
+    assets:
+      table_images: true        # pictograms inside line-up tables (meaning only in the image)
+      pdf_links: true
+      page_json_pictures: sitecore_jss   # pictures named in the page JSON that may hold information (config/page_json.yaml)
+
+  # ---------------------------------------------------------------- KB "services" (Italian)
+  - id: iveco_it_services
+    kb: services
+    language: it
+    doc_prefix: IVECO_IT
+    allow_hosts: [www.iveco.com]
+    discover:
+      - plugin: sitemap
+        url: https://www.iveco.com/italy/sitemap.xml
+        include: '^https://www\.iveco\.com/italy/(IVECO-Services(/[^/?#]+)?|Missioni/[^/?#]+)$'
+    assets:
+      table_images: true
+      pdf_links: true
+      page_json_pictures: sitecore_jss
+
+  # ---------------------------------------------------------------- KB "engines" (English)
+  - id: fpt_onroad_engines
+    kb: engines
+    language: en
+    doc_prefix: FPT_EN
+    allow_hosts: [www.fptindustrial.com]
+    discover:
+      - plugin: sitecore_engine_series      # engine family pages listed by the CMS
+        include_listing: true
+        urls:
+          - https://www.fptindustrial.com/en/engines/Onroad/Light-Commercial-Vehicles
+          - https://www.fptindustrial.com/en/engines/Onroad/Trucks
+          - https://www.fptindustrial.com/en/engines/Onroad/Buses
+      - plugin: list                         # datasheet-style brochure: spread tables + vector charts
+        urls:
+          - https://www.fptindustrial.com/-/media/FPT/Brochures/Engines/ON-ROAD/FPT_Brochure_On_Road_EN.pdf
+    titles:                                  # documents without a usable <title> / PDF metadata title
+      https://www.fptindustrial.com/-/media/FPT/Brochures/Engines/ON-ROAD/FPT_Brochure_On_Road_EN.pdf: FPT On-Road Engines & Drivelines brochure
+    assets:
+      table_images: true
+      pdf_links: true
+      page_json_pictures: sitecore_jss
